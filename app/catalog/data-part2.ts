@@ -82,7 +82,7 @@ export const products = [
     name: "FinScan F350 კომპიუტერული ტომოგრაფი", 
     img: "/images/finscan.png", 
     cat: "რადიოლოგია", 
-    description: "სტომატოლოგიური CBCT სისტემა 3D და პანორამული გადაღებისთვის. ცეფალომეტრიის მოდული ხელმისაწვდომია შესაბამის კონფიგურაციაში.",
+    description: "CBCT ტომოგრაფი. 3-ერთში სისტემა.", 
     specs: ["FOV: 16x10 სმ", "Canon რენტგენის მილი", "AI რეკონსტრუქცია"], 
     aiFeatures: [{ icon: 'brain', title: 'Smart MAR', desc: 'მეტალის არტეფაქტების AI გასუფთავება.' }] 
   },

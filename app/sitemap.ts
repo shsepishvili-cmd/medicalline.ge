@@ -1,4 +1,3 @@
-import { catalogCategories, categoryPath } from './catalog/categories';
 import type { MetadataRoute } from 'next';
 import { products as part1 } from './catalog/data-part1';
 import { products as part2 } from './catalog/data-part2';
@@ -57,7 +56,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const categoryUrls = catalogCategories.map(({ slug }) => ({ url: absoluteUrl(categoryPath(slug)) }));
-
-  return [...staticUrls, ...categoryUrls, ...productUrls, ...blogUrls, ...gameUrls];
+  return [...staticUrls, ...productUrls, ...blogUrls, ...gameUrls];
 }

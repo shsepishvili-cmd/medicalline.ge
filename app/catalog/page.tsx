@@ -1,5 +1,3 @@
-import Link from 'next/link';
-import { catalogCategories, categoryPath } from './categories';
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import CatalogClient from './CatalogClient';
@@ -23,8 +21,8 @@ export async function generateMetadata({
 
   if (product) {
     return buildPageMetadata({
-      path: `/catalog?product=${product.slug}`,
-      title: `${product.name} | Catalog`,
+      path: `/catalog/${product.slug}`,
+      title: `${product.name} | Medical Line Georgia`,
       description: product.description,
       image: product.img,
       keywords: [product.cat, product.name],
@@ -71,11 +69,6 @@ export default async function CatalogPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
       />
-      <nav aria-label="პროდუქციის კატეგორიები" className="mx-auto mb-8 flex max-w-7xl flex-wrap gap-3">
-        {catalogCategories.map(({ slug, title }) => (
-          <Link key={slug} href={categoryPath(slug)} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-blue-700 hover:underline">{title}</Link>
-        ))}
-      </nav>
       <Suspense fallback={<div className="h-screen flex items-center justify-center font-bold text-slate-400">იტვირთება...</div>}>
         <CatalogClient initialProducts={allProducts} />
       </Suspense>

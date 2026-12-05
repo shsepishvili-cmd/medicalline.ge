@@ -1,4 +1,3 @@
-import { catalogCategories, categoryPath } from './catalog/categories';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -18,7 +17,12 @@ const WhatsappIcon = ({ size = 28, color = "currentColor" }: { size?: number; co
   </svg>
 );
 
-
+const categories = [
+  { title: "ენდომოტორი", img: "/images/extreme.png", color: "bg-blue-50" },
+  { title: "ინტრაორალური სკანერი", img: "/images/helios700.png", color: "bg-slate-50" },
+  { title: "დენტალური ტომოგრაფი", img: "/images/finscan.png", color: "bg-gray-50" },
+  { title: "დენტალური მიკროსკოპი", img: "/images/acuvisionx.jpg", color: "bg-gray-50" },
+];
 
 const reviews = [
   { name: "დრ. გიორგი ბერიძე", text: "Helios 700-მა ჩემი კლინიკის მუშაობა სრულიად შეცვალა. სკანირება არის უსწრაფესი, ხოლო სიზუსტე - იდეალური. რეკომენდაცია ჩემგან!", rating: 5, product: "Helios 700" },
@@ -77,10 +81,11 @@ export default function MedicalLineHome() {
           {/* Left */}
           <div className="space-y-6 text-center md:text-left">
             <span className="inline-block bg-blue-600/20 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest italic">
-              Eighteeth · Medical Line Georgia
+              Inovation Together
             </span>
-            <h1 className="text-4xl md:text-6xl font-black text-white leading-tight">
-              სტომატოლოგიური აპარატურა კლინიკებისთვის
+            <h1 className="text-5xl md:text-8xl font-black text-white uppercase tracking-tighter leading-[0.9]">
+              Eighteeth <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600">Medical</span>
             </h1>
             <div className="flex justify-center md:justify-start gap-3 mt-8">
               <Link href="/catalog" className="bg-blue-600 text-white px-8 py-4 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-blue-700 transition-all shadow-lg active:scale-95">
@@ -318,11 +323,11 @@ export default function MedicalLineHome() {
           </Link>
         </div>
         <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
-          {catalogCategories.map((cat) => (
+          {categories.map((cat, i) => (
             <Link
-              href={categoryPath(cat.slug)}
-              key={cat.slug}
-              className={`group relative h-[250px] md:h-[350px] bg-slate-50 rounded-[2.5rem] overflow-hidden p-8 flex flex-col justify-between hover:shadow-2xl transition-all duration-500 border border-slate-50`}
+              href="/catalog"
+              key={i}
+              className={`group relative h-[250px] md:h-[350px] ${cat.color} rounded-[2.5rem] overflow-hidden p-8 flex flex-col justify-between hover:shadow-2xl transition-all duration-500 border border-slate-50`}
             >
               <h3 className="text-xl font-black uppercase text-slate-900 leading-none z-10">{cat.title}</h3>
               <div className="absolute bottom-0 right-0 w-[85%] h-[75%] pointer-events-none">
