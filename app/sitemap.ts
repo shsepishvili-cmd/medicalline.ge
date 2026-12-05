@@ -7,11 +7,10 @@ import { absoluteUrl } from './lib/seo';
 const allProducts = [...part1, ...part2];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
-  const staticRoutes = [
+  const routes = new Set([
     '/',
     '/about',
+    '/academy',
     '/blog',
     '/catalog',
     '/contact',
@@ -20,41 +19,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/engineer',
     '/gallery',
     '/game',
-    '/rchevebi',
-    '/service',
-  ];
-
-  const staticUrls: MetadataRoute.Sitemap = staticRoutes.map((path, index) => ({
-    url: absoluteUrl(path),
-    lastModified: now,
-    changeFrequency: path === '/' ? 'daily' : 'weekly',
-    priority: index === 0 ? 1 : path === '/catalog' || path === '/blog' ? 0.9 : 0.7,
-  }));
-
-  const productUrls: MetadataRoute.Sitemap = allProducts.map((product) => ({
-    url: absoluteUrl(`/catalog/${product.slug}`),
-    lastModified: now,
-    changeFrequency: 'weekly',
-    priority: 0.8,
-  }));
-
-  const blogUrls: MetadataRoute.Sitemap = blogArticles.map((post) => ({
-    url: absoluteUrl(`/blog/${post.slug}`),
-    lastModified: now,
-    changeFrequency: 'monthly',
-    priority: 0.8,
-  }));
-
-  const gameUrls: MetadataRoute.Sitemap = [
     '/game/endo-rescue',
     '/game/scanner-rush',
     '/game/xray-alignment',
-  ].map((path) => ({
-    url: absoluteUrl(path),
-    lastModified: now,
-    changeFrequency: 'monthly' as const,
-    priority: 0.6,
-  }));
+    '/rchevebi',
+    '/service',
+    ...allProducts.map((product) => `/catalog/${product.slug}`),
+    ...blogArticles.map((post) => `/blog/${post.slug}`),
+    '/blog/airpex-review',
+    '/blog/dentaluri-tomografia-cbct-fasi',
+    '/blog/e-connect-s-plus-review',
+    '/blog/eighteeth-oficialuri-warmomadgeneli',
+    '/blog/endomotori-apeks-lokatorit',
+    '/blog/finscan-installations',
+    '/blog/gdda-expo-2025',
+    '/blog/helios-700-review',
+    '/blog/how-to-choose-dental-chair',
+    '/blog/intraoraluri-skaneri-vs-anabechdi',
+    '/blog/loupes-guide',
+    '/blog/orion-kit-digital-implant-solution',
+    '/blog/rentgen-licenzireba-saqartveloshi',
+    '/blog/rogor-avirchiot-intraoraluri-skaneri',
+    '/blog/supplier-guide',
+  ]);
 
-  return [...staticUrls, ...productUrls, ...blogUrls, ...gameUrls];
+  return Array.from(routes, (path) => ({ url: absoluteUrl(path) }));
 }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import SupplierContent from './SupplierContent';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/blog/supplier-guide' },
   title: 'როგორ ავარჩიოთ სანდო მომწოდებელი? | Medical Line',
   description: '5 ოქროს წესი სტომატოლოგებისთვის: ოფიციალური დილერი, სერვისი, გარანტია. ნუ გარისკავთ თქვენი ბიზნესით.',
   openGraph: {

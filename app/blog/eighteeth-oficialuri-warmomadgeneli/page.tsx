@@ -4,6 +4,7 @@ import { ChevronLeft, Eye, Calendar, Clock } from 'lucide-react';
 import PostInteractions from '../../components/PostInteractions';
 
 export const metadata = {
+  alternates: { canonical: '/blog/eighteeth-oficialuri-warmomadgeneli' },
   title: 'Eighteeth-ის ოფიციალური წარმომადგენელი საქართველოში | Medical Line',
   description: 'რატომ არის ტექნიკური მხარდაჭერა, სწრაფი რეაგირება და სრული სერვისი აპარატურის ფასზე მნიშვნელოვანი.',
   openGraph: {

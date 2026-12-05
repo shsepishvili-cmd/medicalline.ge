@@ -3,6 +3,7 @@ import FinscanContent from './FinscanContent'; // იმპორტს ვა�
 
 // აი ეს არის ის მონაცემები, რასაც Facebook დაინახავს
 export const metadata: Metadata = {
+  alternates: { canonical: '/blog/finscan-installations' },
   title: 'FINSCAN F350 - N1 არჩევანი საქართველოს კლინიკებისთვის',
   description: 'წარმატებული პროექტები: FinScan F350-ის მონტაჟი, უპირატესობები და შედეგები.',
   openGraph: {
