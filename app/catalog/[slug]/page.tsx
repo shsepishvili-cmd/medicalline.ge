@@ -1,3 +1,4 @@
+import { catalogCategories, categoryPath } from '../categories';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -59,7 +60,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const product = await getProduct(slug);
   if (!product) notFound();
 
-  const productBrand = product.slug === 'le-ray-w' ? 'LifeDent' : 'Eighteeth';
+  const productBrand = product.slug === 'le-ray-w' ? 'LifeDent' : product.slug.startsWith('hager-') ? 'Hager' : 'Eighteeth';
   const productImages = 'images' in product && Array.isArray(product.images)
     ? product.images
     : [product.img];
@@ -100,8 +101,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className="max-w-7xl mx-auto">
         <div className="mb-6">
           <Link href="/catalog" className="inline-flex items-center gap-2 text-slate-400 font-bold uppercase text-[10px] tracking-widest">
-            <ArrowLeft size={16} /> Back to Catalog
+            <ArrowLeft size={16} /> კატალოგში დაბრუნება
           </Link>
+          {catalogCategories.filter(({ products }) => products.some((slug) => slug === product.slug)).map(({ slug, title }) => (
+            <Link key={slug} href={categoryPath(slug)} className="ml-4 text-sm font-semibold text-blue-700 hover:underline">{title}</Link>
+          ))}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
