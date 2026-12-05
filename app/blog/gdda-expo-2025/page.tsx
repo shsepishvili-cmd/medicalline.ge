@@ -3,6 +3,7 @@ import GDDAContent from './GDDAContent'; // იმპორტი ახალ�
 
 // Facebook Metadata (სერვერული)
 export const metadata: Metadata = {
+  alternates: { canonical: '/blog/gdda-expo-2025' },
   title: 'GDDA DENTAL EXPO 2025 - MEDICAL LINE',
   description: 'ქართული სტომატოლოგიის ახალი ერა: AI, VR, ენდოდონტია და ციფრული ლაბორატორია.',
   openGraph: {

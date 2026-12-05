@@ -5,6 +5,7 @@ import { ArrowLeft, Calendar, Clock, Share2, CheckCircle2, ChevronRight, Phone }
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/blog/how-to-choose-dental-chair' },
   title: 'როგორ შევარჩიოთ იდეალური სტომატოლოგიური დანადგარი? | Medical Line',
   description: 'სრული გზამკვლევი ექიმებისთვის: 6 მთავარი კრიტერიუმი სავარძლის შესარჩევად და Hager G4 პრემიუმ მოდელის დეტალური მიმოხილვა.',
   keywords: ['სტომატოლოგიური სავარძელი', 'Hager G4', 'სტომატოლოგიური დანადგარი', 'ერგონომიკა', 'Medical Line Georgia', 'სტომატოლოგიური კლინიკის აღჭურვა'],

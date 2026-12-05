@@ -4,6 +4,7 @@ import Script from 'next/script';
 import { ChevronLeft, Eye, Calendar, Clock } from 'lucide-react';
 
 export const metadata = {
+  alternates: { canonical: '/blog/rogor-avirchiot-intraoraluri-skaneri' },
   title: 'როგორ ავირჩიოთ ინტრაორალური სკანერი? | Medical Line Blog',
   description: 'პრაქტიკული გზამკვლევი კლინიკებისთვის: როგორ შევარჩიოთ ინტრაორალური სკანერი რეალური ამოცანების, სიზუსტის და ერგონომიკის მიხედვით.',
   openGraph: {

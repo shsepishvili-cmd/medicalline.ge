@@ -4,6 +4,7 @@ import { ChevronLeft, Eye, Calendar, Clock } from 'lucide-react';
 import PostInteractions from '../../components/PostInteractions'; // 👈 ჩვენი სუპერ ბლოკი გაზიარებისთვის
 
 export const metadata = {
+  alternates: { canonical: '/blog/endomotori-apeks-lokatorit' },
   title: 'ენდომოტორი აპექს ლოკატორით: რას ცვლის პრაქტიკაში? | Medical Line Blog',
   description: 'რას აკეთებს ენდომოტორი ინტეგრირებული აპექს ლოკატორით რეალურ კლინიკურ სცენარებში და როგორ შევარჩიოთ ის სწორად.',
   openGraph: {

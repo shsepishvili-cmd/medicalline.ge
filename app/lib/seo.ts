@@ -93,7 +93,8 @@ export function buildPageMetadata({
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': ['Organization', 'MedicalBusiness'],
+    '@type': 'Organization',
+    '@id': absoluteUrl('/#organization'),
     name: siteConfig.name,
     url: siteConfig.url,
     logo: absoluteImageUrl('/images/ml-logo.png'),
@@ -121,9 +122,6 @@ export function websiteSchema() {
     name: siteConfig.name,
     url: siteConfig.url,
     inLanguage: 'ka-GE',
-    publisher: {
-      '@type': 'Organization',
-      name: siteConfig.name,
-    },
+    publisher: { '@id': absoluteUrl('/#organization') },
   };
 }

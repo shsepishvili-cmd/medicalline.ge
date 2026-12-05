@@ -21,8 +21,8 @@ export async function generateMetadata({
 
   if (product) {
     return buildPageMetadata({
-      path: `/catalog?product=${product.slug}`,
-      title: `${product.name} | Catalog`,
+      path: `/catalog/${product.slug}`,
+      title: `${product.name} | Medical Line Georgia`,
       description: product.description,
       image: product.img,
       keywords: [product.cat, product.name],
@@ -31,7 +31,7 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     path: '/catalog',
-    title: 'Catalog | Medical Line',
+    title: 'სტომატოლოგიური აპარატურის კატალოგი | Medical Line Georgia',
     description:
       'იხილეთ Medical Line Georgia-ს კატალოგი: ინტრაორალური სკანერები, ენდომოტორები, CBCT სისტემები, მიკროსკოპები და სხვა სტომატოლოგიური აპარატურა.',
     keywords: ['dental catalog georgia', 'სტომატოლოგიური კატალოგი', 'dental equipment'],

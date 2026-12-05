@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import LoupesContent from './LoupesContent';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/blog/loupes-guide' },
   title: 'როგორ ავარჩიოთ ბინოკულარული ლუპები? | Medical Line',
   description: 'გზამკვლევი სტომატოლოგებისთვის: გადიდება, წონა და Eighteeth Brilliance-ის უპირატესობები.',
   openGraph: {

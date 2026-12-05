@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import AirpexContent from './AirpexContent';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/blog/airpex-review' },
   title: 'AIRPEX - მსოფლიოში ყველაზე პატარა აპექს ლოკატორი',
   description: 'მიმოხილვა: უსადენო დატენვა, 15 გრამი წონა და უმაღლესი სიზუსტე. გაიცანით Eighteeth-ის რევოლუციური პროდუქტი.',
   openGraph: {

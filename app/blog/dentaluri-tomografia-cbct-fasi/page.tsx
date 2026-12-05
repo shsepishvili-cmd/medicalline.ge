@@ -4,6 +4,7 @@ import { ChevronLeft, Eye, Calendar, Clock } from 'lucide-react';
 import PostInteractions from '../../components/PostInteractions'; // 👈 ჩვენი გაზიარების და კომენტარების ფაილი
 
 export const metadata = {
+  alternates: { canonical: '/blog/dentaluri-tomografia-cbct-fasi' },
   title: 'დენტალური ტომოგრაფია (CBCT): რა შედის რეალურ ფასში? | Medical Line Blog',
   description: 'CBCT აპარატის ფასი მხოლოდ ციფრი არ არის. გაიგეთ რას იხდით რეალურად ინფრასტრუქტურაში, FOV-ში და სერვისში.',
   openGraph: {

@@ -6,6 +6,18 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      ...[
+        '/invoice.html',
+        '/invoice',
+        '/invoice-login',
+        '/offer/:token',
+        '/warranty/verify/:token',
+        '/contact-hub/accept/:token',
+        '/contact-hub/acceptance-act/:token',
+      ].map((source) => ({
+        source,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      })),
       {
         source: '/invoice.html',
         headers: [
