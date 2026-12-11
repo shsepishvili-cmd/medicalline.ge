@@ -4,10 +4,11 @@ import { products as part2 } from './catalog/data-part2';
 import { blogArticles } from './blog/blogData';
 import { absoluteUrl } from './lib/seo';
 
+import { equipmentCategories } from './lib/equipment-categories';
+
 const allProducts = [...part1, ...part2];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
 
   const staticRoutes = [
     '/',
@@ -22,25 +23,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/game',
     '/rchevebi',
     '/service',
+    ...equipmentCategories.map(c => '/' + c.slug),
   ];
 
   const staticUrls: MetadataRoute.Sitemap = staticRoutes.map((path, index) => ({
     url: absoluteUrl(path),
-    lastModified: now,
     changeFrequency: path === '/' ? 'daily' : 'weekly',
     priority: index === 0 ? 1 : path === '/catalog' || path === '/blog' ? 0.9 : 0.7,
   }));
 
   const productUrls: MetadataRoute.Sitemap = allProducts.map((product) => ({
     url: absoluteUrl(`/catalog/${product.slug}`),
-    lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.8,
   }));
 
   const blogUrls: MetadataRoute.Sitemap = blogArticles.map((post) => ({
     url: absoluteUrl(`/blog/${post.slug}`),
-    lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.8,
   }));
@@ -51,7 +50,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/game/xray-alignment',
   ].map((path) => ({
     url: absoluteUrl(path),
-    lastModified: now,
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   }));
