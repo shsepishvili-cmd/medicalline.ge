@@ -7,7 +7,7 @@ import Script from 'next/script';
 import { ArrowLeft, Clock, Calendar, Share2, Facebook, X, MessageSquare, Phone, Eye } from 'lucide-react';
 import { blogArticles } from '../blogData';
 
-export default function BlogContent({ post }: { post: any }) {
+export default function BlogContent({ post, productUrl }: { post: any; productUrl?: string }) {
   const [showShareTooltip, setShowShareTooltip] = useState(false);
   const [viewCount, setViewCount] = useState<number | null>(null);
 
@@ -156,10 +156,10 @@ export default function BlogContent({ post }: { post: any }) {
               </a>
             )}
             <Link
-              href={post.ctaUrl ? '/' : '/catalog'}
+              href={post.ctaUrl ? '/' : productUrl || '/catalog'}
               className="flex items-center justify-center gap-2 px-8 py-4 bg-white/10 text-white font-black rounded-2xl hover:bg-white/20 transition border border-white/20"
             >
-              {post.ctaUrl ? 'მთავარ გვერდზე დაბრუნება' : 'კატალოგი'}
+              {post.ctaUrl ? 'მთავარ გვერდზე დაბრუნება' : productUrl ? 'პროდუქტის ნახვა' : 'კატალოგი'}
             </Link>
           </div>
         </div>

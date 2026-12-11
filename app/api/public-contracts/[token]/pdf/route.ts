@@ -36,7 +36,7 @@ export async function GET(_req: NextRequest, context: { params: Promise<{ token:
 
     // Before acceptance, prefer the generated PDF that was sent to the client.
     // After acceptance, regenerate it so the SMS/OTP confirmation certificate is included.
-    if (shouldUseStoredPdf) {
+    if (shouldUseStoredPdf && summary.pdf_path) {
       const { data: signed, error: signErr } = await supabase.storage
         .from('warranty-documents')
         .createSignedUrl(summary.pdf_path, 60 * 5)
@@ -57,7 +57,7 @@ export async function GET(_req: NextRequest, context: { params: Promise<{ token:
     }
 
     const pdfBuffer = await generateContractPdfBuffer(mapPublicSummaryToContractRecord(summary))
-    return new NextResponse(pdfBuffer, {
+    return new NextResponse(new Uint8Array(pdfBuffer), {
       status: 200,
       headers: {
         'Content-Type': 'application/pdf',

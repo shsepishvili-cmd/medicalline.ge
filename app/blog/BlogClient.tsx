@@ -44,7 +44,7 @@ export default function BlogClient({ blogArticles, currentPage, totalPages }: Bl
           {blogArticles && blogArticles.map((post: any) => (
             <Link 
               href={`/blog/${post.slug}`} 
-              key={post.id}
+              key={post.slug}
               className="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col"
             >
               <div className="relative h-56 w-full overflow-hidden bg-slate-100">

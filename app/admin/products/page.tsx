@@ -144,11 +144,11 @@ export default function AdminProductsPage() {
   }
   async function toggleExpo(row: DbProduct) {
     if (expoIds.has(row.id)) {
-      await run(row.id, () => supabase.from('expo_catalog_items').delete().eq('product_id', row.id), `„${row.name}“ Expo-დან მოიხსნა.`)
+      await run(row.id, () => supabase.from('expo_catalog_items').delete().eq('product_id', row.id), `„${row.name}“ Black Friday-დან მოიხსნა.`)
       return
     }
     const { data: last } = await supabase.from('expo_catalog_items').select('sort_order').order('sort_order', { ascending: false }).limit(1).maybeSingle()
-    await run(row.id, () => supabase.from('expo_catalog_items').insert({ product_id: row.id, sort_order: ((last as { sort_order?: number } | null)?.sort_order ?? 0) + 10, note: 'სიახლე' }), `„${row.name}“ Expo-ზე დაემატა.`)
+    await run(row.id, () => supabase.from('expo_catalog_items').insert({ product_id: row.id, sort_order: ((last as { sort_order?: number } | null)?.sort_order ?? 0) + 10, note: 'სიახლე' }), `„${row.name}“ Black Friday-ზე დაემატა.`)
   }
 
   // ---- built-in catalogue corrections
@@ -303,7 +303,7 @@ export default function AdminProductsPage() {
             {others.length ? (
               <>
                 <h2 style={{ color: '#102952', fontSize: 18, margin: '26px 0 6px' }}>ბაზის სხვა პროდუქტები ({others.length})</h2>
-                <p className={styles.muted} style={{ marginTop: 0 }}>ბაზაში ადრე დამატებული პროდუქტები (ჩანს Expo-ზე და ექიმის კაბინეტში). აქ შეგიძლიათ ფოტოს შეცვლა და ტექსტის შესწორება.</p>
+                <p className={styles.muted} style={{ marginTop: 0 }}>ბაზაში ადრე დამატებული პროდუქტები (ჩანს Black Friday-ზე და ექიმის კაბინეტში). აქ შეგიძლიათ ფოტოს შეცვლა და ტექსტის შესწორება.</p>
                 {others.map((row) => (
                   <div key={row.id} className={styles.step} style={{ marginBottom: 10, padding: 14, opacity: saving === row.id ? 0.5 : 1 }}>
                     <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>

@@ -18,13 +18,35 @@ function getVisitorId() {
   return generated;
 }
 
-function recordFirstPartyPageView(path: string) {
+type TrafficSource = "chatgpt" | "google" | "bing" | "direct" | "referral";
+
+function detectTrafficSource(searchParams: URLSearchParams): TrafficSource {
+  const utmSource = (searchParams.get("utm_source") || "").toLowerCase();
+  if (utmSource.includes("chatgpt") || utmSource.includes("openai")) return "chatgpt";
+  if (utmSource.includes("google")) return "google";
+  if (utmSource.includes("bing")) return "bing";
+
+  try {
+    if (!document.referrer) return "direct";
+    const hostname = new URL(document.referrer).hostname.toLowerCase();
+    if (hostname === "chatgpt.com" || hostname.endsWith(".chatgpt.com") || hostname.endsWith(".openai.com")) return "chatgpt";
+    if (hostname === "google.com" || hostname.includes(".google.")) return "google";
+    if (hostname === "bing.com" || hostname.endsWith(".bing.com")) return "bing";
+    if (hostname === window.location.hostname) return "direct";
+    return "referral";
+  } catch {
+    return "referral";
+  }
+}
+
+function recordFirstPartyPageView(path: string, source: TrafficSource) {
   try {
     const visitorId = getVisitorId();
     const payload = JSON.stringify({
       path,
       title: document.title,
       visitorId,
+      source,
     });
 
     if (navigator.sendBeacon) {
@@ -54,10 +76,15 @@ export default function AnalyticsBootstrap() {
     if (isInvoiceRoute) return;
     const query = searchParams.toString();
     const path = query ? `${pathname}?${query}` : pathname;
+    const source = detectTrafficSource(new URLSearchParams(query));
 
     trackedScrollMarks.current.clear();
     trackPageView(path);
-    recordFirstPartyPageView(path);
+    recordFirstPartyPageView(path, source);
+
+    if (source === "chatgpt") {
+      trackEvent("chatgpt_referral", { page_path: pathname });
+    }
 
     if (pathname.startsWith("/blog/")) {
       trackEvent("view_blog_article", {

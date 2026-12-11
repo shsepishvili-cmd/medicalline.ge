@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import InstallOrderApp from './InstallOrderApp'
 
 const ORDER_CONTACT_STORAGE_KEY = 'medicalLineOrderContact'
 
@@ -257,6 +258,8 @@ export default function OrderPortalPage() {
           )}
         </div>
       </section>
+
+      <InstallOrderApp />
 
       <footer className="ml-order-footer">
         <span>© 2026 Medical Line Georgia</span>

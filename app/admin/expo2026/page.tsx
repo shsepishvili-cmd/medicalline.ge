@@ -17,7 +17,7 @@ type Conflict = { phone: string; profiles: number }
 type CatalogProduct = { id: string; slug: string; name: string; brand: string | null; quick_added?: boolean; show_in_catalog?: boolean }
 type Pick = { product_id: string; sort_order: number; note: string | null }
 
-const CATALOG_HINT = 'Expo კატალოგისთვის გაუშვით supabase/sql/55_expo_catalog.sql.'
+const CATALOG_HINT = 'Black Friday კატალოგისთვის გაუშვით supabase/sql/55_expo_catalog.sql.'
 const MIGRATION_HINT = 'ბაზა ჯერ არ არის განახლებული: გაუშვით supabase/sql/54_expo2026_integration.sql.'
 const STATUS: Record<string, string> = { received: 'ახალი', reviewing: 'განხილვაში', offer_ready: 'შეთავაზება გაგზავნილია', offer_received: 'ექიმმა ნახა', cancelled: 'გაუქმებული', expired: 'ვადაგასული' }
 const OUTBOX: Record<string, string> = { queued: 'რიგში', sending: 'იგზავნება', sent: 'გაიგზავნა', failed: 'ვერ გაიგზავნა', cancelled: 'გაუქმდა' }
@@ -87,7 +87,7 @@ export default function Expo2026AdminPage() {
     return persist(() => supabase.from('expo_catalog_items').delete().eq('product_id', productId), productId)
   }
   // Quick-added products can be withdrawn entirely; catalogue products only
-  // leave the expo selection. Deactivating keeps past price requests intact.
+  // leave the campaign selection. Deactivating keeps past price requests intact.
   async function setInCatalog(product: CatalogProduct, value: boolean) {
     await persist(() => supabase.from('products').update({ show_in_catalog: value }).eq('id', product.id), product.id)
     setCatalogNotice(value ? `„${product.name}“ მთავარ კატალოგში გამოჩნდება დაახლოებით 1 წუთში.` : `„${product.name}“ მთავარი კატალოგიდან მოიხსნა.`)
@@ -153,8 +153,8 @@ export default function Expo2026AdminPage() {
 
   const failedCount = outbox.filter((row) => row.status === 'failed').length
   const tabs: Array<[typeof tab, string]> = [
-    ['catalog', `Expo კატალოგი (${picks.length})`],
-    ['requests', `Expo მოთხოვნები (${groups.length})`],
+    ['catalog', `Black Friday კატალოგი (${picks.length})`],
+    ['requests', `Black Friday მოთხოვნები (${groups.length})`],
     ['messages', `SMS${failedCount ? ` · ${failedCount} ჩავარდნილი` : ''}`],
     ['audit', 'აუდიტი'],
     ['conflicts', `ნომრის კონფლიქტები (${conflicts.length})`],
@@ -164,7 +164,7 @@ export default function Expo2026AdminPage() {
     <div className={styles.page}>
       <header className={styles.top}>
         <div className={styles.topInner}>
-          <Link href="/admin" className={styles.brand}>MEDICAL LINE <span>GEORGIA</span> · Expo 2026</Link>
+          <Link href="/admin" className={styles.brand}>MEDICAL LINE <span>GEORGIA</span> · Black Friday 2026</Link>
           <nav className={styles.topNav}>
             {tabs.map(([key, label]) => (
               <button key={key} type="button" className={styles.linkBtn} style={{ color: tab === key ? '#d72c47' : undefined }} onClick={() => setTab(key)}>{label}</button>
@@ -180,9 +180,9 @@ export default function Expo2026AdminPage() {
           <>
             {catalogError ? <p className={styles.error}>{catalogError}</p> : null}
             {catalogNotice ? <p className={styles.notice}>{catalogNotice}</p> : null}
-            <QuickAddProduct accessToken={accessToken} categories={categories} onAdded={(name, where) => { setCatalogNotice(`„${name}“ დაემატა: ${[where.inCatalog ? 'მთავარ კატალოგს' : '', where.inExpo ? 'Expo კატალოგს' : ''].filter(Boolean).join(' და ')}. საიტზე დაახლოებით 1 წუთში გამოჩნდება.`); void loadCatalog() }} />
+            <QuickAddProduct accessToken={accessToken} categories={categories} onAdded={(name, where) => { setCatalogNotice(`„${name}“ დაემატა: ${[where.inCatalog ? 'მთავარ კატალოგს' : '', where.inExpo ? 'Black Friday კატალოგს' : ''].filter(Boolean).join(' და ')}. საიტზე დაახლოებით 1 წუთში გამოჩნდება.`); void loadCatalog() }} />
             <p className={styles.muted}>
-              აქ ირჩევთ, რომელი პროდუქტები გამოჩნდეს <Link href="/expo2026" target="_blank">/expo2026</Link>-ზე. ფოტო და აღწერა მთავარი კატალოგიდან მოდის, ფასი არსად ჩანს.
+              აქ ირჩევთ, რომელი პროდუქტები გამოჩნდეს <Link href="/black-friday" target="_blank">/black-friday</Link>-ზე. ფოტო და აღწერა მთავარი კატალოგიდან მოდის, ფასი არსად ჩანს.
               {picks.length ? ' ცვლილება საიტზე დაახლოებით 1 წუთში ჩანს.' : ' სანამ არაფერია არჩეული, გვერდზე სრული კატალოგი ჩანს.'}
             </p>
             {quickProducts.length ? (
@@ -198,7 +198,7 @@ export default function Expo2026AdminPage() {
                       </span>
                       <span style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
                         <label className={styles.check} style={{ marginTop: 0 }}><input type="checkbox" disabled={!!saving} checked={!!product.show_in_catalog} onChange={(event) => setInCatalog(product, event.target.checked)} /> კატალოგი</label>
-                        <label className={styles.check} style={{ marginTop: 0 }}><input type="checkbox" disabled={!!saving} checked={inExpo} onChange={() => (inExpo ? removePick(product.id) : addPick(product.id))} /> Expo</label>
+                        <label className={styles.check} style={{ marginTop: 0 }}><input type="checkbox" disabled={!!saving} checked={inExpo} onChange={() => (inExpo ? removePick(product.id) : addPick(product.id))} /> Black Friday</label>
                         <button type="button" className={styles.linkBtn} style={{ color: '#a12238', fontWeight: 400, fontSize: 12 }} disabled={!!saving} onClick={() => withdrawQuickProduct(product)}>საიტიდან მოხსნა</button>
                       </span>
                     </div>
@@ -206,7 +206,7 @@ export default function Expo2026AdminPage() {
                 })}
               </>
             ) : null}
-            <h3 style={{ color: '#102952', margin: '18px 0 8px' }}>Expo-ზე ნაჩვენები ({picks.length})</h3>
+            <h3 style={{ color: '#102952', margin: '18px 0 8px' }}>Black Friday-ზე ნაჩვენები ({picks.length})</h3>
             {picks.map((pick, index) => {
               const product = catalogById.get(pick.product_id)
               return (
@@ -252,7 +252,7 @@ export default function Expo2026AdminPage() {
                 <p>{rows.map((row) => `${row.products?.name || 'პროდუქტი'} × ${row.quantity}`).join(', ')}</p>
                 <p className={styles.muted}>{rows[0].phone_snapshot}</p>
               </div>
-            )) : <p className={styles.muted}>Expo-დან მოთხოვნა ჯერ არ შემოსულა.</p>}
+            )) : <p className={styles.muted}>Black Friday-დან მოთხოვნა ჯერ არ შემოსულა.</p>}
           </>
         ) : null}
 

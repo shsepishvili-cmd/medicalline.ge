@@ -13,6 +13,39 @@
   line-height: 1.6;
 }
 
+.blackFriday {
+  --navy: #101010;
+  --blue: #b91c1c;
+  --red: #e11d2e;
+  --ink: #171717;
+  --muted: #66666f;
+  --line: #e5e5e5;
+  --bg: #f7f7f7;
+}
+.blackFriday .hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 84% 18%, rgba(225, 29, 46, .42), transparent 31%),
+    linear-gradient(112deg, #050505 0%, #181818 56%, #26080c 100%);
+}
+.blackFriday .hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .13;
+  background: repeating-linear-gradient(125deg, transparent 0 42px, #fff 43px 44px);
+}
+.blackFriday .heroInner { position: relative; z-index: 1; }
+.blackFriday .eyebrow { color: #ff9da7; }
+.blackFriday .hero p { color: #ececec; }
+.blackFriday .heroMeta span { border-color: #76343b; color: #fff; background: rgba(255, 255, 255, .04); }
+.blackFriday .btn { box-shadow: 0 10px 24px rgba(185, 28, 28, .2); }
+.blackFriday .btnGhost { box-shadow: none; border-color: #666; }
+.blackFriday .badge { background: #fff0f1; }
+.blackFriday .cardSelected { border-color: #e11d2e; box-shadow: 0 6px 20px rgba(185, 28, 28, .12); }
+
 .wrap { max-width: 1160px; margin: auto; padding: 0 24px; }
 
 .top { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }

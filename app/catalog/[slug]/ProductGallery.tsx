@@ -10,7 +10,7 @@ export default function ProductGallery({ images, productName }: { images: string
     <div className="min-w-0">
       <div className="relative aspect-square bg-[#F8FAFC] rounded-[4rem] flex items-center justify-center p-6 md:p-12 overflow-hidden border border-slate-50">
         <div className="relative w-full h-full">
-          <Image src={selectedImage} alt={productName} fill className="object-contain" priority />
+          <Image src={selectedImage} alt={productName} fill sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 50vw, 640px" className="object-contain" priority />
         </div>
       </div>
 

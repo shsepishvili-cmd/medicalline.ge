@@ -142,10 +142,10 @@ export default function ContactHubPage() {
     setListLoading(true)
     setListError('')
 
-    supabase
+    Promise.resolve(supabase
       .from('contracts')
       .select('*')
-      .order('updated_at', { ascending: false })
+      .order('updated_at', { ascending: false }))
       .then(({ data, error: queryError }) => {
         if (!active) return
         if (queryError) {

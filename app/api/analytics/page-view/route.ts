@@ -27,11 +27,14 @@ export async function POST(request: Request) {
   const title = typeof payload?.title === 'string' ? payload.title : null
   const visitorId = typeof payload?.visitorId === 'string' ? payload.visitorId : ''
   const visitorHash = visitorId ? hashVisitorId(visitorId) : null
+  const allowedSources = new Set(['chatgpt', 'google', 'bing', 'direct', 'referral'])
+  const source = allowedSources.has(payload?.source) ? payload.source : 'direct'
 
   const { data, error } = await client.rpc('record_page_view', {
     p_path: path,
     p_page_title: title,
     p_visitor_hash: visitorHash,
+    p_source: source,
   })
 
   if (error) {

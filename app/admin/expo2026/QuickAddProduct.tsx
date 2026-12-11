@@ -143,7 +143,7 @@ export function QuickAddProduct({ accessToken, categories, onAdded, defaults = E
   }
 
   if (!open) {
-    return <button type="button" className={styles.btn} style={{ width: '100%', margin: '14px 0 4px', padding: '14px 20px', fontSize: 15 }} onClick={() => setOpen(true)}>+ ახალი პროდუქტი (კატალოგი / Expo)</button>
+    return <button type="button" className={styles.btn} style={{ width: '100%', margin: '14px 0 4px', padding: '14px 20px', fontSize: 15 }} onClick={() => setOpen(true)}>+ ახალი პროდუქტი (კატალოგი / Black Friday)</button>
   }
 
   return (
@@ -152,7 +152,7 @@ export function QuickAddProduct({ accessToken, categories, onAdded, defaults = E
       <p className={styles.muted} style={{ margin: 0 }}>საიტზე დაახლოებით 1 წუთში გამოჩნდება. ფასი აქ არ იწერება.</p>
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 10 }}>
         <label className={styles.check} style={{ marginTop: 0, fontSize: 14 }}><input type="checkbox" checked={inCatalog} onChange={(event) => setInCatalog(event.target.checked)} /> მთავარ კატალოგში</label>
-        <label className={styles.check} style={{ marginTop: 0, fontSize: 14 }}><input type="checkbox" checked={inExpo} onChange={(event) => setInExpo(event.target.checked)} /> Expo კატალოგში</label>
+        <label className={styles.check} style={{ marginTop: 0, fontSize: 14 }}><input type="checkbox" checked={inExpo} onChange={(event) => setInExpo(event.target.checked)} /> Black Friday კატალოგში</label>
       </div>
       <PhotoField file={photo} turns={turns} onFile={pickPhoto} onTurn={setTurns} />
       <label className={styles.field}>დასახელება *<input value={name} maxLength={120} onChange={(event) => setName(event.target.value)} placeholder="მაგ.: Intraoral Scanner X5" /></label>
@@ -165,7 +165,7 @@ export function QuickAddProduct({ accessToken, categories, onAdded, defaults = E
       </label>
       <label className={styles.field}>მოკლე აღწერა<textarea rows={3} value={description} maxLength={600} onChange={(event) => setDescription(event.target.value)} placeholder="რას აკეთებს, ძირითადი უპირატესობა" /></label>
       <label className={styles.field}>მახასიათებლები (თითო ხაზზე ერთი)<textarea rows={4} value={specs} maxLength={2000} onChange={(event) => setSpecs(event.target.value)} placeholder={'მაგ.: სკანირების სიჩქარე 30 fps\nწონა 150 გ'} /></label>
-      <label className={styles.field}>წარწერა ბარათზე (Expo)<input value={note} maxLength={80} onChange={(event) => setNote(event.target.value)} /></label>
+      <label className={styles.field}>წარწერა ბარათზე (Black Friday)<input value={note} maxLength={80} onChange={(event) => setNote(event.target.value)} /></label>
       {error ? <p className={styles.error}>{error}</p> : null}
       <div className={styles.row}>
         <button type="button" className={`${styles.btn} ${styles.btnLight}`} disabled={busy} onClick={() => { reset(); setOpen(false) }}>გაუქმება</button>

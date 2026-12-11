@@ -29,6 +29,10 @@ type CartItem = Product & { quantity: number };
 
 const CART_KEY = 'medical-line-catalog-cart-v1';
 
+function searchKey(value: string) {
+  return value.toLowerCase().replace(/[\s._-]+/g, '');
+}
+
 export default function CatalogClient({ initialProducts }: { initialProducts: Product[] }) {
   const [filter, setFilter] = useState('ყველა');
   const [searchQuery, setSearchQuery] = useState('');
@@ -54,18 +58,14 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
 
   const categories = ['ყველა', ...Array.from(new Set(products.map(p => p.cat).filter(Boolean)))];
 
+  const query = searchKey(searchQuery);
   const filteredProducts = products.filter(p => {
     const matchesFilter = filter === 'ყველა' || p.cat === filter;
 
-    const searchLower = searchQuery.toLowerCase().trim();
-    if (!searchLower) return matchesFilter;
-
-    const matchesSearch =
-      (p.name && p.name.toLowerCase().includes(searchLower)) ||
-      (p.cat && p.cat.toLowerCase().includes(searchLower)) ||
-      (p.description && p.description.toLowerCase().includes(searchLower));
-
-    return matchesFilter && matchesSearch;
+    if (!matchesFilter || !query) return matchesFilter;
+    return [p.name, p.slug, p.brand, p.cat, p.description].some(
+      value => value && searchKey(value).includes(query),
+    );
   });
 
   useEffect(() => {

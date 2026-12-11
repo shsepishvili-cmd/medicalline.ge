@@ -1,5 +1,15 @@
 import { buildPageMetadata, siteConfig } from '@/app/lib/seo';
 import { merchant } from '@/app/lib/merchant';
+import Link from 'next/link';
+
+const questions = [
+  ['სად შევიძინო სტომატოლოგიური ტომოგრაფი საქართველოში?', 'Medical Line Georgia-ში შეგიძლიათ შეარჩიოთ FinScan F350 ცეფალომეტრიის მოდულით ან მის გარეშე. ფასის დასაზუსტებლად მიუთითეთ სასურველი კომპლექტაცია.', '/catalog/finscan-f350', 'FinScan F350'],
+  ['რა ღირს ინტრაორალური სკანერი?', 'ფასი მოდელსა და კომპლექტაციაზეა დამოკიდებული. შეთავაზების მოთხოვნისას მიუთითეთ, სადენიანი Helios 680 გჭირდებათ თუ უკაბელო Helios 700.', '/catalog/helios-680', 'Helios 680'],
+  ['როგორ შევარჩიო სტომატოლოგიური მიკროსკოპი?', 'შეადარეთ გადიდების რეჟიმები, სამუშაო მანძილი და კამერის შესაძლებლობები. ჩვენთან შეგიძლიათ დააზუსტოთ AcuVision-ის კომპლექტაცია და მონტაჟის პირობები.', '/catalog/acuvision-x', 'AcuVision X'],
+  ['სად შევიძინო დენტალური ჩარხი ან 3D პრინტერი?', 'ჩვენს კატალოგში ნახავთ Philden S500-ს მშრალი ფრეზირებისთვის, Philden S400-ს სველი ფრეზირებისთვის და SideLab P1-ს კლინიკაში 3D ბეჭდვისთვის.', '/catalog', 'აპარატურის კატალოგი'],
+  ['ვის მივმართო საქართველოში Eighteeth-ის აპარატურის შესაძენად?', 'მოდელის შერჩევის, ფასისა და საგარანტიო პირობების დასაზუსტებლად დაუკავშირდით Medical Line Georgia-ს.', '/contact', 'საკონტაქტო ინფორმაცია'],
+  ['ვინ უზრუნველყოფს აპარატურის მონტაჟსა და მომსახურებას?', 'Medical Line Georgia უზრუნველყოფს აპარატურის მონტაჟს, პერსონალის სწავლებასა და ტექნიკურ მხარდაჭერას. ვიზიტის შესათანხმებლად მოგვწერეთ აპარატის მოდელი და კლინიკის მისამართი.', '/service', 'ტექნიკური მომსახურება'],
+];
 
 export const metadata = buildPageMetadata({
   path: '/about',
@@ -92,6 +102,16 @@ export default function About() {
           <a className="text-blue-300 font-bold break-all" href={merchant.emailHref}>{merchant.email}</a>
           <p>{merchant.hours}</p>
         </aside>
+      </section>
+      <section className="max-w-5xl mx-auto px-6 pb-16 text-slate-800">
+        <h2 className="text-2xl font-black text-blue-950 mb-5">ხშირად დასმული კითხვები</h2>
+        {questions.map(([question, answer, href, label]) => (
+          <details key={href} className="border-b border-slate-200 py-4">
+            <summary className="cursor-pointer font-bold">{question}</summary>
+            <p className="my-3 leading-7">{answer}</p>
+            <Link className="text-blue-700 underline" href={href}>{label}</Link>
+          </details>
+        ))}
       </section>
     </main>
   );

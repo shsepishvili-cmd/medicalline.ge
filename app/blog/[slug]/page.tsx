@@ -2,6 +2,29 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { blogArticles } from '../blogData';
 import BlogContent from './BlogContent';
+import { loadCatalogCorrections } from '@/app/lib/catalog-corrections';
+
+const articleProducts = new Map([
+  ['eighteeth-e-connect-cordless-endo-motor', 'e-connect'],
+  ['eighteeth-sidelab-p1-chairside-3d-printer', 'sidelab-p1'],
+  ['eighteeth-curingpen-x-led-curing-light', 'curingpen-x'],
+  ['eighteeth-nanopix-e-13-digital-sensor', 'nanopix-e-1-3'],
+  ['eighteeth-e-sanit-autoclave-steam-sterilizer', 'e-sanit'],
+  ['esanit-autoclave-maintenance', 'e-sanit'],
+  ['eighteeth-motorsurg-dental-implant-unit', 'motorsurg'],
+  ['eighteeth-brilliance-dental-loupes', 'brilliance'],
+  ['helios-680-intraoral-scanner-review', 'helios-680'],
+  ['aurora-endo-files-clinical-advantages', 'aurora-endofiles'],
+  ['surfyone-sonic-activator-overview', 'surfyone'],
+  ['eighteeth-katrina-zhou-finscan-f350-visit', 'finscan-f350'],
+  ['ultramint-pro-review', 'ultramint-pro'],
+  ['ultra-x-endoactivator', 'ultra-x'],
+  ['eighteeth-nanomotor-launch', 'nanomotor'],
+  ['e-style-gold-blue-style-italiano', 'e-style-gold-blue'],
+  ['e-flex-gold-endofailebi', 'e-flex-gold'],
+  ['space-fill-space-pack-obturacia', 'space-pack-space-fill'],
+  ['acuvision-x-endo-microscope-guide', 'acuvision-x'],
+]);
 import { absoluteImageUrl, buildPageMetadata, siteConfig } from '@/app/lib/seo';
 
 export async function generateMetadata({
@@ -42,6 +65,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     notFound();
   }
 
+  const product = articleProducts.get(slug);
+  const productUrl = product && !(await loadCatalogCorrections()).get(product)?.hidden
+    ? `/catalog/${product}` : undefined;
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -71,7 +97,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
-      <BlogContent post={post} />
+      <BlogContent post={post} productUrl={productUrl} />
     </>
   );
 }

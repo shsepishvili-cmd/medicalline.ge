@@ -8,7 +8,7 @@ import { SmsSignInModal } from '@/app/components/expo/SmsSignIn'
 import styles from './expo.module.css'
 
 // Site photos and admin uploads (Supabase Storage) go through Next image
-// optimisation: some originals are 8000px wide, far too heavy for expo Wi-Fi.
+// optimisation: some originals are 8000px wide and far too heavy for mobile.
 // Any other host falls back to a plain <img>, which next/image would reject.
 const STORAGE_HOST = (() => {
   try { return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || '').host } catch { return '' }
@@ -18,9 +18,9 @@ function canOptimize(src: string) {
   try { return !!STORAGE_HOST && new URL(src).host === STORAGE_HOST } catch { return false }
 }
 
-export type ExpoProduct = { id: string; slug: string; name: string; brand: string; category: string; description: string; image: string | null; note?: string | null }
+export type ExpoProduct = { id: string; name: string; brand: string; category: string; description: string; image: string | null; note?: string | null }
 
-const PENDING_KEY = 'ml-expo2026-request'
+const PENDING_KEY = 'ml-black-friday-2026-request'
 const TIMELINES = [['now', 'ახლავე'], ['within_1_month', '1 თვის განმავლობაში'], ['within_1_3_months', '1–3 თვეში'], ['later', 'მოგვიანებით']]
 const PAYMENTS = [['full', 'სრული გადახდა'], ['bank_installment', 'საბანკო განვადება'], ['medical_line_installment', 'Medical Line-ის განვადება'], ['advance_and_balance', 'ავანსი + დარჩენილი']]
 const ALL = 'ყველა'
@@ -100,20 +100,9 @@ export function ExpoCatalog({ products, curated = false }: { products: ExpoProdu
 
   useEffect(() => {
     const draft = readDraft()
-    const requestedSlug = new URLSearchParams(window.location.search).get('product')
-    const selectedProduct = requestedSlug ? products.find((product) => product.slug === requestedSlug) : undefined
-
-    // Preserve an existing Expo draft and preselect the product opened from
-    // its permanent catalogue/QR page. Never add a product not in Expo.
-    const nextCart: Record<string, number> = draft
-      ? Object.fromEntries(Object.entries(draft.cart).filter(([id]) => products.some((product) => product.id === id)))
-      : {}
-    if (selectedProduct) nextCart[selectedProduct.id] = Math.max(1, nextCart[selectedProduct.id] || 0)
-    if (draft || selectedProduct) setCart(nextCart)
-    if (draft) {
-      setNote(draft.note); setTimeline(draft.timeline); setPayment(draft.payment)
-    }
-    if (selectedProduct) setCartOpen(true)
+    if (!draft) return
+    setCart(Object.fromEntries(Object.entries(draft.cart).filter(([id]) => products.some((product) => product.id === id))))
+    setNote(draft.note); setTimeline(draft.timeline); setPayment(draft.payment)
   }, [products])
 
   // No background scrolling behind an open sheet (iPhone included).
@@ -162,6 +151,8 @@ export function ExpoCatalog({ products, curated = false }: { products: ExpoProdu
       const response = await fetch('/api/price-requests', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session.access_token}` },
+        // EXPO2026 is retained as the legacy database campaign key so the
+        // proven request/RLS workflow and historical reporting stay intact.
         body: JSON.stringify({ items: lines.map(([productId, quantity]) => ({ productId, quantity })), note, source: 'EXPO2026', purchaseTimeline: timeline, paymentMethod: payment }),
       })
       const payload = await response.json().catch(() => ({}))
@@ -216,7 +207,7 @@ export function ExpoCatalog({ products, curated = false }: { products: ExpoProdu
       <div style={{ minWidth: 0 }}>
         {!searching && featured.length > 1 ? (
           <>
-            <h3 className={styles.railTitle}>{curated ? 'გამორჩეული Expo-ზე' : 'გამორჩეული'}</h3>
+            <h3 className={styles.railTitle}>{curated ? 'Black Friday რჩეულები' : 'გამორჩეული'}</h3>
             <Slider count={featured.length} label="გამორჩეული პროდუქტები" className={styles.featured}>
               {featured.map((product, index) => (
                 <div key={product.id} className={styles.slide}>

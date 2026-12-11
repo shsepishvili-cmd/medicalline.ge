@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
     ],
   },
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   // eslint აქ აღარ გვინდა, წავშალეთ
 };

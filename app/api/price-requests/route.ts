@@ -26,7 +26,7 @@ async function notifyStaff(service: ReturnType<typeof createSupabaseServiceClien
   const first = rows?.[0]
   if (!first) return
   const body = [
-    `Axali fasis motxovna${source === 'EXPO2026' ? ' (Expo 2026)' : ''}`,
+    `Axali fasis motxovna${source === 'EXPO2026' ? ' (Black Friday 2026)' : ''}`,
     `Eqimi: ${String(first.doctor_name_snapshot || '').slice(0, 60)}`,
     `Tel: ${first.phone_snapshot || '-'}`,
     first.clinic_name_snapshot ? `Klinika: ${String(first.clinic_name_snapshot).slice(0, 60)}` : '',

@@ -37,7 +37,7 @@ const colors = {
   danger: '#a43737',
 }
 
-type ModuleKey = 'main' | 'purchases' | 'sales' | 'stock' | 'cash' | 'rs' | 'reports' | 'admin'
+type ModuleKey = 'main' | 'purchases' | 'sales' | 'stock' | 'cash' | 'rs' | 'reports' | 'admin' | 'parties'
 
 type Profile = {
   id: string

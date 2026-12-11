@@ -5,7 +5,7 @@ import GoogleTranslate from './GoogleTranslate';
 import AnalyticsBootstrap from './components/AnalyticsBootstrap';
 import BotpressScripts from './components/BotpressScripts';
 import { Suspense } from 'react';
-import { organizationSchema, siteConfig, websiteSchema } from './lib/seo';
+import { localBusinessSchema, organizationSchema, siteConfig, websiteSchema } from './lib/seo';
 import MerchantFooter from './components/MerchantFooter';
 
 function trackingEnv(name: string, fallback = '') {
@@ -18,6 +18,8 @@ const GTM_ID = trackingEnv('NEXT_PUBLIC_GTM_ID');
 const GA_MEASUREMENT_ID = trackingEnv('NEXT_PUBLIC_GA_MEASUREMENT_ID');
 const CLARITY_ID = trackingEnv('NEXT_PUBLIC_CLARITY_ID');
 const META_PIXEL_ID = trackingEnv('NEXT_PUBLIC_META_PIXEL_ID', '805898554494944');
+const GOOGLE_SITE_VERIFICATION = trackingEnv('NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION');
+const BING_SITE_VERIFICATION = trackingEnv('NEXT_PUBLIC_BING_SITE_VERIFICATION');
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -47,6 +49,12 @@ export const metadata: Metadata = {
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
+  },
+  verification: {
+    ...(GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : {}),
+    ...(BING_SITE_VERIFICATION
+      ? { other: { 'msvalidate.01': [BING_SITE_VERIFICATION] } }
+      : {}),
   },
   openGraph: {
     title: siteConfig.title,
@@ -84,7 +92,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([organizationSchema(), websiteSchema()])
+            __html: JSON.stringify([
+              organizationSchema(),
+              localBusinessSchema(),
+              websiteSchema(),
+            ])
           }}
         />
       </head>

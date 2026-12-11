@@ -1,5 +1,4 @@
 import React from 'react';
-import { createClient } from '@supabase/supabase-js';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -11,8 +10,10 @@ import ProductGallery from './ProductGallery';
 import ProductViewTracker from '@/app/components/ProductViewTracker';
 import TrackedAnchor from '@/app/components/TrackedAnchor';
 import { absoluteImageUrl, buildPageMetadata, siteConfig } from '@/app/lib/seo';
+import { productSeo } from '@/app/lib/product-seo';
 import { loadQuickCatalogProduct } from '@/app/lib/quick-catalog';
 import { applyCorrection, loadCatalogCorrections } from '@/app/lib/catalog-corrections';
+import { loadPublicProductCommerce } from '@/app/lib/public-product-commerce';
 import {
   ArrowLeft,
   MessageCircle,
@@ -23,35 +24,30 @@ import {
 
 const allProducts = [...part1, ...part2];
 
-// Show the exhibition offer only for active products selected for Expo 2026.
-// The QR stays on the permanent product page, while the price request is
-// handled by the Expo checkout so its EXPO2026 lead source is preserved.
-async function isExpoProduct(slug: string): Promise<boolean> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
-  if (!url || !key) return false;
+const categorySearchTerms: Record<string, string> = {
+  'ანესთეზია': 'dental anesthesia equipment',
+  'ენდოდონტია': 'endodontic equipment',
+  'ოპტიკა': 'dental optics and magnification equipment',
+  'რადიოლოგია': 'dental radiology and X-ray equipment',
+  'სტერილიზაცია': 'dental sterilization equipment',
+  'ქირურგია': 'dental surgery equipment',
+  'ციფრული სკანერები': 'intraoral scanners and digital dentistry equipment',
+  'სხვა პარტნიორი ბრენდები': 'professional dental equipment',
+};
 
-  try {
-    const supabase = createClient(url, key, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
-    const { data: product, error: productError } = await supabase
-      .from('products')
-      .select('id')
-      .eq('slug', slug)
-      .eq('is_active', true)
-      .maybeSingle();
-    if (productError || !product) return false;
+function englishCategory(category: string) {
+  return categorySearchTerms[category] || 'professional dental equipment';
+}
 
-    const { data: expoSelection, error: selectionError } = await supabase
-      .from('expo_catalog_items')
-      .select('product_id')
-      .eq('product_id', product.id)
-      .limit(1);
-    return !selectionError && !!expoSelection?.length;
-  } catch {
-    return false;
-  }
+function specificationProperties(specs: string[] = []) {
+  return specs.map((spec) => {
+    const separator = spec.indexOf(':');
+    return {
+      '@type': 'PropertyValue',
+      name: separator > 0 ? spec.slice(0, separator).trim() : 'Technical specification',
+      value: separator > 0 ? spec.slice(separator + 1).trim() : spec,
+    };
+  });
 }
 
 // Admin-added products are rendered on demand and refreshed every minute.
@@ -60,11 +56,22 @@ export const revalidate = 60;
 async function getProduct(slug: string) {
   const decodedSlug = decodeURIComponent(slug);
   const builtIn = allProducts.find((p) => p.slug === decodedSlug);
-  if (!builtIn) return loadQuickCatalogProduct(decodedSlug);
+  const commercePromise = loadPublicProductCommerce(decodedSlug);
+  if (!builtIn) {
+    const [quickProduct, commerce] = await Promise.all([
+      loadQuickCatalogProduct(decodedSlug),
+      commercePromise,
+    ]);
+    return quickProduct ? { ...quickProduct, commerce } : null;
+  }
   // Admin corrections: hidden products are gone, corrected ones show the edit.
-  const correction = (await loadCatalogCorrections()).get(builtIn.slug);
+  const [corrections, commerce] = await Promise.all([
+    loadCatalogCorrections(),
+    commercePromise,
+  ]);
+  const correction = corrections.get(builtIn.slug);
   if (correction?.hidden) return null;
-  return applyCorrection(builtIn, correction);
+  return { ...applyCorrection(builtIn, correction), commerce };
 }
 
 export async function generateStaticParams() {
@@ -89,10 +96,16 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     path: `/catalog/${product.slug}`,
-    title: `${product.name} | ${product.cat}`,
-    description: product.description,
+    ...productSeo(product),
     image: product.img,
-    keywords: [product.name, product.cat, ...(product.specs || []).slice(0, 3)],
+    keywords: [
+      product.name,
+      product.cat,
+      englishCategory(product.cat),
+      `${product.name} Georgia`,
+      `${product.name} price`,
+      ...(product.specs || []).slice(0, 5),
+    ],
   });
 }
 
@@ -100,14 +113,18 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const product = await getProduct(slug);
   if (!product) notFound();
-  const expoEligible = await isExpoProduct(product.slug);
 
-  const productBrand = 'brand' in product && typeof product.brand === 'string'
-    ? product.brand
-    : product.slug === 'le-ray-w' ? 'LifeDent' : 'Eighteeth';
+  const knownBrand = product.name.match(/\b(Hager|Philden|SOGA|LifeDent|Xline|Mona|Eighteeth|Wisedent)\b/i)?.[0];
+  const productBrand = ('brand' in product && product.brand?.trim()) || knownBrand ||
+    (/^(dental-laser|ilaser-i-pro)$/.test(product.slug) ? 'SOGA' :
+      allProducts.some(item => item.slug === product.slug) &&
+      !['sintering-furnace', 'piezo-surgery', 'air-polisher'].includes(product.slug) ? 'Eighteeth' : '');
+  const model = product.name.match(/\b(?:FinScan F350|Helios (?:500|600|680|700)|AcuVision X1?|Hager [A-Z]\d|Philden S[45]00|SideLab P1|Xline XDC|NanoPix(?:-E)? [\d./ ]+|BR-[\w-]+)\b/i)?.[0]?.trim();
   const productImages = 'images' in product && Array.isArray(product.images)
     ? product.images
     : [product.img];
+  const productUrl = `${siteConfig.url}/catalog/${product.slug}`;
+  const englishSearchText = `${product.name} — ${englishCategory(product.cat)} in Georgia. Official supply, warranty and technical support by Medical Line Georgia.`;
 
   const productSchema = {
     '@context': 'https://schema.org',
@@ -116,19 +133,29 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     description: product.description,
     category: product.cat,
     image: productImages.map(absoluteImageUrl),
-    brand: {
-      '@type': 'Brand',
-      name: productBrand,
-    },
+    ...(productBrand ? { brand: { '@type': 'Brand', name: productBrand } } : {}),
+    ...(model ? { model } : {}),
     sku: String(product.id),
-    url: `${siteConfig.url}/catalog/${product.slug}`,
+    url: productUrl,
+    inLanguage: ['ka-GE', 'en'],
+    keywords: [product.name, product.cat, englishCategory(product.cat), 'dental equipment Georgia'],
+    additionalProperty: specificationProperties(product.specs || []),
+    ...(product.commerce ? {
+      offers: {
+        '@type': 'Offer',
+        url: productUrl,
+        priceCurrency: 'GEL',
+        price: product.commerce.priceGel.toFixed(2),
+        seller: { '@id': `${siteConfig.url}/#organization` },
+      },
+    } : {}),
   };
 
   return (
     <main className="min-h-screen bg-white pt-24 pb-20 px-4 md:px-6">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema).replace(/</g, '\\u003c') }}
       />
       <ProductViewTracker productName={product.name} productCategory={product.cat} />
 
@@ -144,7 +171,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
           <div className="flex flex-col pt-4">
             <div className="mb-8">
-              <span className="text-blue-600 font-black uppercase tracking-widest text-[10px] block mb-4">{productBrand.toUpperCase()} | {product.cat}</span>
+              <span className="text-blue-600 font-black uppercase tracking-widest text-[10px] block mb-4">{productBrand && productBrand.toUpperCase() + ' | '}{product.cat}</span>
               <h1 className="text-4xl md:text-6xl font-black text-[#1E293B] mb-4 uppercase italic tracking-tighter">{product.name}</h1>
               <p className="text-[#64748B] text-lg font-medium italic mb-10">“{product.description}”</p>
             </div>
@@ -174,16 +201,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </div>
 
             <OfferAdminButton slug={product.slug} />
-
-            {expoEligible ? (
-              <Link
-                href={`/expo2026?product=${encodeURIComponent(product.slug)}`}
-                className="mb-3 flex w-full items-center justify-center gap-3 rounded-[1.5rem] bg-emerald-700 px-5 py-5 text-center text-sm font-black text-white shadow-lg transition-colors hover:bg-emerald-800"
-              >
-                <Sparkles size={20} aria-hidden="true" />
-                მოითხოვე Expo-ს სპეციალური ფასი
-              </Link>
-            ) : null}
 
             <TrackedAnchor
               href={`https://wa.me/995514011116?text=${encodeURIComponent(`გამარჯობა, მაინტერესებს ${product.name}. გთხოვთ მომაწოდოთ ფასი და დეტალები.`)}`}
@@ -221,10 +238,26 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <div className="rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-9">
             <h2 className="text-2xl font-black text-slate-900 mb-5">ტექნიკური მახასიათებლები</h2>
             {product.specs?.length ? <ul className="grid gap-3">{product.specs.map((spec) => <li key={spec} className="flex gap-3 text-slate-600 leading-7"><span className="text-blue-600 font-black">✓</span><span>{spec}</span></li>)}</ul> : <p className="text-slate-600 leading-7">დეტალური ტექნიკური სპეციფიკაციისა და კომპლექტაციისთვის დაგვიკავშირდით.</p>}
+            <div className="mt-7 border-t border-slate-200 pt-5">
+              <h3 className="text-sm font-black uppercase tracking-wide text-slate-900">Search information / საძიებო ინფორმაცია</h3>
+              <p lang="en" className="mt-2 text-sm leading-6 text-slate-600">{englishSearchText}</p>
+              <p lang="ka" className="mt-2 text-sm leading-6 text-slate-600">{product.name} — {product.cat}; ოფიციალური მიწოდება, გარანტია და ტექნიკური მხარდაჭერა საქართველოში.</p>
+            </div>
           </div>
           <div className="rounded-3xl bg-blue-950 text-white p-7 md:p-9">
             <h2 className="text-2xl font-black mb-4">ფასი, მიწოდება და გარანტია</h2>
-            <p className="text-blue-100 leading-7 mb-5">საბოლოო ფასი, ვალუტა, დღგ-ის სტატუსი, გადახდის პირობები და მიწოდების ვადა განისაზღვრება ინდივიდუალურ კომერციულ შეთავაზებაში.</p>
+            {product.commerce ? (
+              <div className="mb-5 rounded-2xl border border-blue-700 bg-blue-900/70 p-5">
+                <p className="text-xs font-black uppercase tracking-widest text-blue-200">საჯარო ფასი</p>
+                <p className="mt-2 text-4xl font-black">₾{product.commerce.priceGel.toLocaleString('ka-GE')}</p>
+                {product.commerce.installmentMonthly && product.commerce.installmentMonths ? (
+                  <p className="mt-2 text-sm text-blue-100">განვადება: თვეში ₾{product.commerce.installmentMonthly.toLocaleString('ka-GE')} × {product.commerce.installmentMonths} თვე</p>
+                ) : null}
+                {product.commerce.note ? <p className="mt-2 text-xs text-blue-200">{product.commerce.note}</p> : null}
+              </div>
+            ) : (
+              <p className="text-blue-100 leading-7 mb-5">საბოლოო ფასი, ვალუტა, დღგ-ის სტატუსი, გადახდის პირობები და მიწოდების ვადა განისაზღვრება ინდივიდუალურ კომერციულ შეთავაზებაში.</p>
+            )}
             <ul className="grid gap-3 text-sm text-blue-100">
               <li><strong className="text-white">ხელმისაწვდომობა:</strong> დასადასტურებელია მოთხოვნის დროს</li>
               <li><strong className="text-white">გარანტია:</strong> შეთავაზებისა და საგარანტიო დოკუმენტის შესაბამისად</li>

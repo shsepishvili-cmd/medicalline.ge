@@ -44,11 +44,11 @@ export default function WarrantyListPage() {
     setListLoading(true)
     setLoadError('')
 
-    supabase
+    Promise.resolve(supabase
       .from('warranties')
       .select('*, products(id, name, brand, category_slug, slug)')
       .is('archived_at', null)
-      .order('created_at', { ascending: false })
+      .order('created_at', { ascending: false }))
       .then(({ data, error: queryError }) => {
         if (!active) return
         if (queryError) {

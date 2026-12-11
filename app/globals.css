@@ -377,6 +377,176 @@ body {
   font-size: 10px;
   color: #8b98a7;
 }
+.ml-order-install {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 110;
+  width: min(720px, calc(100vw - 28px));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 46px 14px 16px;
+  color: #10233f;
+  background: rgba(255, 255, 255, .97);
+  border: 1px solid #dce7f4;
+  border-radius: 18px;
+  box-shadow: 0 18px 55px rgba(15, 45, 80, .22);
+  backdrop-filter: blur(14px);
+  animation: ml-order-install-in .35s ease-out both;
+}
+.ml-order-install-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: #fff;
+  background: linear-gradient(135deg, #1891ff, #075fd2);
+  border-radius: 13px;
+  box-shadow: 0 8px 20px rgba(22, 119, 255, .28);
+}
+.ml-order-install-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.ml-order-install-copy strong {
+  font-size: 14px;
+}
+.ml-order-install-copy span {
+  color: #64758a;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.ml-order-install-action {
+  min-height: 42px;
+  border: 0;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  background: linear-gradient(135deg, #1685ff, #0a61dc);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(22, 119, 255, .25);
+}
+.ml-order-install-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #718096;
+  background: transparent;
+  cursor: pointer;
+}
+.ml-order-install-close:hover { background: #eef3f8; }
+.ml-order-install-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(7, 24, 45, .5);
+  backdrop-filter: blur(5px);
+}
+.ml-order-install-guide {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 30px;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 28px 80px rgba(4, 21, 43, .3);
+  animation: ml-order-install-guide-in .25s ease-out both;
+}
+.ml-order-install-guide-logo {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #1891ff, #075fd2);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 900;
+  box-shadow: 0 9px 24px rgba(22, 119, 255, .28);
+}
+.ml-order-install-guide h2 {
+  margin: 0 0 8px;
+  color: #10233f;
+  font-size: 22px;
+  line-height: 1.3;
+}
+.ml-order-install-guide > p {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+}
+.ml-order-install-guide ol {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0;
+  padding: 0;
+  list-style: none;
+}
+.ml-order-install-guide li {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-items: center;
+  gap: 11px;
+  color: #53657a;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ml-order-install-guide li > span {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  color: #1677ff;
+  background: #eaf3ff;
+  border-radius: 11px;
+}
+.ml-order-install-guide .ml-order-install-step-number {
+  font-size: 15px;
+  font-weight: 900;
+}
+.ml-order-install-guide-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ml-order-install-later {
+  min-height: 42px;
+  border: 1px solid #dfe6ee;
+  border-radius: 11px;
+  background: #fff;
+  color: #64758a;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+@keyframes ml-order-install-in {
+  from { opacity: 0; transform: translate(-50%, 18px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes ml-order-install-guide-in {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 .ml-order-dashboard {
   max-width: 1180px;
   margin: auto;
@@ -715,4 +885,20 @@ body {
   }
   .ml-order-status-wrap { max-width: 100%; }
   .ml-order-main small { max-width: 100%; }
+  .ml-order-install {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 11px;
+    padding: 13px 42px 13px 13px;
+  }
+  .ml-order-install-copy strong { font-size: 13px; }
+  .ml-order-install-copy span { font-size: 11px; }
+  .ml-order-install > .ml-order-install-action {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .ml-order-install-guide { padding: 25px 20px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-order-install,
+  .ml-order-install-guide { animation: none; }
 }

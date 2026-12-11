@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { products as part1 } from './catalog/data-part1';
 import { products as part2 } from './catalog/data-part2';
-import { blogArticles } from './blog/blogData';
+import { allArticles, totalPages } from './blog/articleIndex';
 import { absoluteUrl } from './lib/seo';
 import { loadQuickCatalogProducts } from './lib/quick-catalog';
 import { loadCatalogCorrections } from './lib/catalog-corrections';
@@ -27,7 +27,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/rchevebi',
     '/service',
     '/warranty',
-    '/expo2026',
   ];
 
   const staticUrls: MetadataRoute.Sitemap = staticRoutes.map((path, index) => ({
@@ -46,11 +45,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const blogUrls: MetadataRoute.Sitemap = blogArticles.map((post) => ({
+  const blogUrls: MetadataRoute.Sitemap = allArticles.map((post) => ({
     url: absoluteUrl(`/blog/${post.slug}`),
     lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.8,
+  }));
+
+  const archiveUrls = Array.from({ length: totalPages - 1 }, (_, index) => ({
+    url: absoluteUrl(`/blog?page=${index + 2}`),
   }));
 
   const gameUrls: MetadataRoute.Sitemap = [
@@ -64,5 +67,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticUrls, ...productUrls, ...blogUrls, ...gameUrls];
+  return [...staticUrls, ...productUrls, ...blogUrls, ...archiveUrls, ...gameUrls];
 }

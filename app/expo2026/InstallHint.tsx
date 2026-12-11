@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import styles from './expo.module.css'
 
 type InstallPrompt = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }
-const DISMISS_KEY = 'ml-expo-install-dismissed'
+const DISMISS_KEY = 'ml-black-friday-2026-install-dismissed'
 
 // "Add to home screen": Android/Chrome gets a one-tap install button; iPhone
 // Safari has no install API, so it gets the two-step instruction. Hidden when

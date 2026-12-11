@@ -303,7 +303,7 @@ export function buildEditableContractText(input: ContractTemplateInput) {
     : []
 
   return [
-    input.templateType === 'xray' || input.templateType === 'finscan' ? 'FINSCAN F350 ხელშეკრულება' : 'ნასყიდობის, მიწოდებისა და ინსტალაციის ხელშეკრულება',
+    input.templateType === 'finscan' ? 'FINSCAN F350 ხელშეკრულება' : 'ნასყიდობის, მიწოდებისა და ინსტალაციის ხელშეკრულება',
     isRadiology ? 'სამედიცინო რენტგენოდიაგნოსტიკური მოწყობილობის' : 'სტომატოლოგიური მოწყობილობის',
     `ნასყიდობის, მიწოდებისა და ინსტალაციის ხელშეკრულება № ${contractNumber}`,
     'ქ. თბილისი',

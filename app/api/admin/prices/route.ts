@@ -69,12 +69,14 @@ export async function POST(request: Request) {
     price?: number
     installmentMonths?: number
     note?: string
+    publicPrice?: boolean
   } | null
 
   const product = body?.product || {}
   const price = Number(body?.price)
   const installmentMonths = Math.max(1, Number(body?.installmentMonths || 12))
   const note = typeof body?.note === 'string' && body.note.trim() ? body.note.trim() : 'განვადება Credo-ს გავლით'
+  const publicPrice = body?.publicPrice === true
 
   if (!Number.isFinite(price) || price < 0) {
     return NextResponse.json({ code: 'invalid_price', error: 'Price must be a valid positive number.' }, { status: 400 })
@@ -143,6 +145,7 @@ export async function POST(request: Request) {
       installment_monthly: Math.round(price / installmentMonths),
       installment_months: installmentMonths,
       note,
+      is_public: publicPrice,
       updated_at: new Date().toISOString(),
     }, { onConflict: 'product_id' })
     .select('*')
@@ -155,16 +158,18 @@ export async function POST(request: Request) {
 
   const { data: verifiedPrice, error: verifyError } = await admin
     .from('prices')
-    .select('id, product_id, price_gel, installment_monthly, installment_months, note, updated_at')
+    .select('id, product_id, price_gel, installment_monthly, installment_months, note, is_public, updated_at')
     .eq('product_id', productId)
     .single()
 
-  if (verifyError || !verifiedPrice || Number(verifiedPrice.price_gel) !== price) {
+  if (verifyError || !verifiedPrice || Number(verifiedPrice.price_gel) !== price || verifiedPrice.is_public !== publicPrice) {
     console.error('[admin-prices] saved price verification failed', {
       productId,
       slug,
       expectedPrice: price,
       actualPrice: verifiedPrice?.price_gel ?? null,
+      expectedPublic: publicPrice,
+      actualPublic: verifiedPrice?.is_public ?? null,
       error: verifyError?.message || null,
     })
     return NextResponse.json({

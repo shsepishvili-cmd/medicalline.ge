@@ -68,6 +68,7 @@ export default function AdminPage() {
   const [lastPriceSaveResult, setLastPriceSaveResult] = useState<string | null>(null)
   const [savingPriceId, setSavingPriceId] = useState<string | null>(null)
   const [priceDrafts, setPriceDrafts] = useState<Record<string, string>>({})
+  const [publicPriceDrafts, setPublicPriceDrafts] = useState<Record<string, boolean>>({})
   const [requestFilter, setRequestFilter] = useState<'all' | 'new' | 'inprogress' | 'done'>('all')
   const [requestSearch, setRequestSearch] = useState('')
   const [userActionId, setUserActionId] = useState<string | null>(null)
@@ -217,6 +218,14 @@ export default function AdminPage() {
         })
         return next
       })
+      setPublicPriceDrafts((prev) => {
+        const next = { ...prev }
+        nextProducts.forEach((product: any) => {
+          const key = product.dbId || product.id
+          if (next[key] === undefined) next[key] = product.prices?.[0]?.is_public === true
+        })
+        return next
+      })
     }
     if (r.data) setRequests(r.data)
     if (s.data) setServiceTickets(s.data)
@@ -310,7 +319,7 @@ export default function AdminPage() {
     return data.id
   }
 
-  async function updatePrice(product: any, price: number) {
+  async function updatePrice(product: any, price: number, publicPrice: boolean) {
     setSaveError(null)
     setLastPriceSaveResult(null)
     if (!Number.isFinite(price) || price < 0) {
@@ -357,6 +366,7 @@ export default function AdminPage() {
           price,
           installmentMonths: 12,
           note,
+          publicPrice,
         }),
       })
 
@@ -378,6 +388,7 @@ export default function AdminPage() {
           dbId: productId,
           prices: [{
             price_gel: price,
+            is_public: publicPrice,
             installment_monthly: baseMonthly,
             installment_months: 12,
             note,
@@ -385,6 +396,7 @@ export default function AdminPage() {
         }
       }))
       setPriceDrafts((prev) => ({ ...prev, [productId]: String(price), [product.id]: String(price) }))
+      setPublicPriceDrafts((prev) => ({ ...prev, [productId]: publicPrice, [product.id]: publicPrice }))
       setLastPriceSaveResult(`შენახულია: ${product.name} · ₾${price.toLocaleString('ka-GE')}`)
       setSaved(productId)
       setTimeout(() => setSaved(null), 2000)
@@ -865,9 +877,9 @@ export default function AdminPage() {
           style={{ display: 'block', width: '100%', textAlign: 'left', padding: '10px 16px', background: 'transparent', color: '#9FE1CB', border: 'none', borderLeft: '3px solid transparent', cursor: 'pointer', fontSize: 13 }}>
           💳 განვადებები
         </button>
-        <button onClick={() => window.location.href = '/admin/expo2026'}
+        <button onClick={() => window.location.href = '/admin/black-friday'}
           style={{ display: 'block', width: '100%', textAlign: 'left', padding: '10px 16px', background: 'transparent', color: '#9FE1CB', border: 'none', borderLeft: '3px solid transparent', cursor: 'pointer', fontSize: 13 }}>
-          🎪 Expo 2026
+          🏷️ Black Friday 2026
         </button>
         <button onClick={() => window.location.href = '/admin/products'}
           style={{ display: 'block', width: '100%', textAlign: 'left', padding: '10px 16px', background: 'transparent', color: '#9FE1CB', border: 'none', borderLeft: '3px solid transparent', cursor: 'pointer', fontSize: 13 }}>
@@ -992,10 +1004,11 @@ export default function AdminPage() {
           {/* ANALYTICS */}
           {tab === 'analytics' && (
             <div style={{ display: 'grid', gap: 16 }}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 12 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 12 }}>
                 {[
                   { label: 'Top 20 გვერდის ნახვები', value: analyticsSummary.totals?.pageViews || 0 },
                   { label: 'Top 20 ბლოგის ნახვები', value: analyticsSummary.totals?.blogViews || 0 },
+                  { label: 'ChatGPT-დან ვიზიტები', value: analyticsSummary.totals?.chatgptViews || 0 },
                   { label: 'დათვლილი ბლოგები', value: analyticsSummary.blogs?.length || 0 },
                 ].map((item) => (
                   <div key={item.label} style={{ background: '#fff', borderRadius: 12, padding: 16, border: '0.5px solid rgba(0,0,0,0.08)' }}>
@@ -1041,6 +1054,25 @@ export default function AdminPage() {
                     </tbody>
                   </table>
                 </div>
+              </div>
+
+              <div style={{ background: '#fff', borderRadius: 12, border: '0.5px solid rgba(0,0,0,0.08)', overflow: 'hidden' }}>
+                <div style={{ padding: '12px 16px', borderBottom: '0.5px solid rgba(0,0,0,0.08)', fontSize: 13, fontWeight: 600 }}>ვიზიტები წყაროს მიხედვით</div>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+                  <tbody>
+                    {(analyticsSummary.sources || []).map((source: any) => (
+                      <tr key={`${source.source}:${source.path}`} style={{ borderTop: '0.5px solid rgba(0,0,0,0.06)' }}>
+                        <td style={{ padding: '10px 12px', fontWeight: 700, color: source.source === 'chatgpt' ? '#0f766e' : '#1a1a1a' }}>{source.source}</td>
+                        <td style={{ padding: '10px 12px', color: '#555' }}>{source.path}</td>
+                        <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700 }}>{Number(source.total_views || 0).toLocaleString('ka-GE')} ნახვა</td>
+                        <td style={{ padding: '10px 12px', textAlign: 'right', color: '#888' }}>{Number(source.unique_visitors || 0).toLocaleString('ka-GE')} visitor</td>
+                      </tr>
+                    ))}
+                    {(!analyticsSummary.sources || analyticsSummary.sources.length === 0) && (
+                      <tr><td style={{ padding: 16, color: '#888' }}>წყაროს მონაცემები ჯერ არ არის.</td></tr>
+                    )}
+                  </tbody>
+                </table>
               </div>
             </div>
           )}
@@ -1297,13 +1329,22 @@ export default function AdminPage() {
                     <button
                       onClick={() => {
                         const draft = priceDrafts[p.dbId || p.id] ?? String(p.prices?.[0]?.price_gel || '')
-                        updatePrice(p, parseFloat(draft))
+                        const publicPrice = publicPriceDrafts[p.dbId || p.id] ?? p.prices?.[0]?.is_public === true
+                        updatePrice(p, parseFloat(draft), publicPrice)
                       }}
                       disabled={savingPriceId === (p.dbId || p.id)}
                       style={{ padding: '6px 10px', background: '#085041', color: '#fff', border: 'none', borderRadius: 8, fontSize: 12, cursor: 'pointer' }}>
                       {savingPriceId === (p.dbId || p.id) ? 'ინახება...' : saved === (p.dbId || p.id) ? '✓' : 'შენახვა'}
                     </button>
                   </div>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10, fontSize: 11, color: '#555', cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={publicPriceDrafts[p.dbId || p.id] ?? p.prices?.[0]?.is_public === true}
+                      onChange={(event) => setPublicPriceDrafts((prev) => ({ ...prev, [p.dbId || p.id]: event.target.checked }))}
+                    />
+                    ფასის საჯაროდ გამოქვეყნება (გვერდი + Product Schema)
+                  </label>
                 </div>
               ))}
             </div>

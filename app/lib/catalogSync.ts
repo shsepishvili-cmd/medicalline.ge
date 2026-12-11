@@ -42,7 +42,7 @@ export function inferBrand(product: Pick<LocalCatalogProduct, 'slug' | 'name' | 
   if (product.brand) return product.brand
   const key = `${product.slug} ${product.name}`.toLowerCase()
   if (key.includes('hager')) return 'Hager'
-  if (key.includes('finscan')) return 'LargeV'
+  if (key.includes('finscan')) return 'Eighteeth'
   if (key.includes('philden')) return 'Philden'
   return 'Eighteeth'
 }

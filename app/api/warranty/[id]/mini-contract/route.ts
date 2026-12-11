@@ -29,7 +29,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
     const pdfBuffer = await generateMiniWarrantyContractBuffer(warranty as WarrantyRecord)
     const fileName  = `mini-contract-${(warranty as WarrantyRecord).warranty_number}.pdf`
 
-    return new NextResponse(pdfBuffer, {
+    return new NextResponse(new Uint8Array(pdfBuffer), {
       status: 200,
       headers: {
         'Content-Type': 'application/pdf',

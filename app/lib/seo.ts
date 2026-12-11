@@ -4,9 +4,9 @@ export const siteConfig = {
   name: 'Medical Line Georgia',
   shortName: 'Medical Line',
   url: 'https://medicalline.ge',
-  title: 'Medical Line Georgia | სტომატოლოგიური აპარატურა და ციფრული ტექნოლოგიები',
+  title: 'სტომატოლოგიური აპარატურა და ციფრული ტექნოლოგიები | Medical Line Georgia',
   description:
-    'Medical Line Georgia არის სტომატოლოგიური აპარატურის, ინტრაორალური სკანერების, CBCT სისტემების, ენდომოტორების და კლინიკური სერვისის ოფიციალური მომწოდებელი საქართველოში.',
+    'სტომატოლოგიური კლინიკებისა და ლაბორატორიების აღჭურვა საქართველოში. Eighteeth-ის, Hager-ისა და სხვა ბრენდების აპარატურა, მონტაჟი, ტრენინგი და ტექნიკური მხარდაჭერა.',
   ogImage: '/images/cover.png',
   phone: '+995514011116',
   email: 'ltdmedicalline@gmail.com',
@@ -93,23 +93,80 @@ export function buildPageMetadata({
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': ['Organization', 'MedicalBusiness'],
+    '@type': 'Organization',
+    '@id': `${siteConfig.url}/#organization`,
     name: siteConfig.name,
+    legalName: 'შპს მედიქალ ლაინ ჯორჯია',
+    description: siteConfig.description,
+    knowsAbout: ['სტომატოლოგიური აპარატურის მონტაჟი და ტექნიკური მომსახურება', 'დენტალური ტომოგრაფია (CBCT)', 'ინტრაორალური სკანირება', 'დენტალური CAD/CAM სისტემები', 'სტომატოლოგიური მიკროსკოპები'],
+    alternateName: siteConfig.shortName,
     url: siteConfig.url,
     logo: absoluteImageUrl('/images/ml-logo.png'),
     image: absoluteImageUrl('/images/cover.png'),
     telephone: siteConfig.phone,
     email: siteConfig.email,
+    identifier: {
+      '@type': 'PropertyValue',
+      propertyID: 'Georgian company identification number',
+      value: '417893569',
+    },
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'დავით ჯაბიძის #8',
       addressLocality: 'Tbilisi',
+      addressRegion: 'Tbilisi',
       addressCountry: 'GE',
+    },
+    areaServed: {
+      '@type': 'Country',
+      name: 'Georgia',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: siteConfig.phone,
+      contactType: 'sales and customer service',
+      availableLanguage: ['ka', 'en'],
+      areaServed: 'GE',
     },
     sameAs: [
       'https://www.facebook.com/medicalline.ge',
       'https://www.instagram.com/medicalgeorgialtd',
       'https://www.tiktok.com/@medicalline',
+    ],
+  };
+}
+
+export function localBusinessSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': `${siteConfig.url}/#localbusiness`,
+    name: siteConfig.name,
+    parentOrganization: { '@id': `${siteConfig.url}/#organization` },
+    url: siteConfig.url,
+    image: absoluteImageUrl('/images/cover.png'),
+    logo: absoluteImageUrl('/images/ml-logo.png'),
+    telephone: siteConfig.phone,
+    email: siteConfig.email,
+    priceRange: '₾₾₾',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'დავით ჯაბიძის #8',
+      addressLocality: 'Tbilisi',
+      addressRegion: 'Tbilisi',
+      addressCountry: 'GE',
+    },
+    areaServed: {
+      '@type': 'Country',
+      name: 'Georgia',
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '10:00',
+        closes: '18:00',
+      },
     ],
   };
 }
@@ -122,8 +179,7 @@ export function websiteSchema() {
     url: siteConfig.url,
     inLanguage: 'ka-GE',
     publisher: {
-      '@type': 'Organization',
-      name: siteConfig.name,
+      '@id': `${siteConfig.url}/#organization`,
     },
   };
 }
