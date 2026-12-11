@@ -1,31 +1,14 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import CatalogClient from './CatalogClient';
-import { products as part1 } from './data-part1';
-import { products as part2 } from './data-part2';
+import Link from 'next/link';
+import { categories, categoryPath } from './categories';
+import { getCatalogProducts } from './public-catalog';
 import { absoluteUrl, buildPageMetadata, siteConfig } from '@/app/lib/seo';
 import { productSeo } from '@/app/lib/product-seo';
-import { loadQuickCatalogProducts } from '@/app/lib/quick-catalog';
-import { applyCorrection, loadCatalogCorrections } from '@/app/lib/catalog-corrections';
 
 // Admin-added products appear within a minute.
 export const revalidate = 60;
-
-function getAllProducts() {
-  return [...part1, ...part2];
-}
-
-async function getCatalogProducts() {
-  const builtIn = getAllProducts();
-  const [added, corrections] = await Promise.all([
-    loadQuickCatalogProducts(builtIn.map((product) => product.slug)),
-    loadCatalogCorrections(),
-  ]);
-  const corrected = builtIn
-    .filter((product) => !corrections.get(product.slug)?.hidden)
-    .map((product) => applyCorrection(product, corrections.get(product.slug)));
-  return [...added, ...corrected];
-}
 
 export async function generateMetadata({
   searchParams,
@@ -90,6 +73,12 @@ export default async function CatalogPage() {
       <Suspense fallback={<div className="h-screen flex items-center justify-center font-bold text-slate-400">იტვირთება...</div>}>
         <CatalogClient initialProducts={allProducts} />
       </Suspense>
+      <nav aria-label="აპარატურის შერჩევა" className="max-w-7xl mx-auto mt-16 border-t border-slate-200 pt-8">
+        <h2 className="text-xl font-bold mb-5">შეარჩიეთ აპარატურა კატეგორიის მიხედვით</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {categories.map(c => <Link key={c.slug} href={categoryPath(c.slug)} className="text-blue-800 hover:underline">{c.title}</Link>)}
+        </div>
+      </nav>
     </main>
   );
 }

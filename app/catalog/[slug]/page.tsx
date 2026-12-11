@@ -11,6 +11,7 @@ import ProductViewTracker from '@/app/components/ProductViewTracker';
 import TrackedAnchor from '@/app/components/TrackedAnchor';
 import { absoluteImageUrl, buildPageMetadata, siteConfig } from '@/app/lib/seo';
 import { productSeo } from '@/app/lib/product-seo';
+import { categoryFor, categoryPath } from '../categories';
 import { loadQuickCatalogProduct } from '@/app/lib/quick-catalog';
 import { applyCorrection, loadCatalogCorrections } from '@/app/lib/catalog-corrections';
 import { loadPublicProductCommerce } from '@/app/lib/public-product-commerce';
@@ -124,6 +125,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     ? product.images
     : [product.img];
   const productUrl = `${siteConfig.url}/catalog/${product.slug}`;
+  const category = categoryFor(product);
   const englishSearchText = `${product.name} — ${englishCategory(product.cat)} in Georgia. Official supply, warranty and technical support by Medical Line Georgia.`;
 
   const pageSchema = {
@@ -169,9 +171,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       <div className="max-w-7xl mx-auto">
         <div className="mb-6">
-          <Link href="/catalog" className="inline-flex items-center gap-2 text-slate-400 font-bold uppercase text-[10px] tracking-widest">
-            <ArrowLeft size={16} /> Back to Catalog
+            <Link href="/catalog" className="inline-flex items-center gap-2 text-slate-600 font-bold text-sm">
+              <ArrowLeft size={16} /> კატალოგი
           </Link>
+            {category && <Link className="ml-3 text-sm text-blue-700 hover:underline" href={categoryPath(category.slug)}>{category.title}</Link>}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">

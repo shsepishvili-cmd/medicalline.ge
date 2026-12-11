@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { categories, categoryPath } from './catalog/categories';
 import { products as part1 } from './catalog/data-part1';
 import { products as part2 } from './catalog/data-part2';
 import { allArticles, totalPages } from './blog/articleIndex';
@@ -18,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/about',
     '/blog',
     '/catalog',
+    ...categories.map(c => categoryPath(c.slug)),
     '/contact',
     '/privacy-policy',
     '/terms-and-conditions',
