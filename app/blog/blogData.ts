@@ -2,9 +2,9 @@ export const blogArticles = [
   {
     id: 50,
     slug: "gdda-expo-2026-registration",
-    title: "GDDA EXPO 2026: რეგისტრაცია კავკასიის უდიდეს სტომატოლოგიურ გამოფენაზე",
+    title: "GDDA EXPO 2026 თბილისში — ღონისძიების არქივი",
     excerpt:
-      "13–15 ნოემბერს თბილისში GDDA EXPO 2026 გაიმართება. გაიგეთ სად ტარდება გამოფენა, რა გელით ადგილზე და როგორ გაიაროთ რეგისტრაცია.",
+      "გამოფენა 13–15 ნოემბერს ჰუალინგ პლაზაში გაიმართა. რეგისტრაცია დასრულებულია. აქ შეგიძლიათ გაეცნოთ ღონისძიების პროგრამასა და მასალებს.",
     date: "2 ნოემბერი, 2026",
     image: "/images/expo_hero.jpeg",
     ogImage: "/images/expo_hero.jpeg",
@@ -13,10 +13,10 @@ export const blogArticles = [
     tags: ["GDDA EXPO 2026", "სტომატოლოგიური გამოფენა", "თბილისი", "რეგისტრაცია", "Medical Line Georgia"],
     readTime: "4 წთ",
     baseViews: 0,
-    ctaTitle: "გეგმავთ GDDA EXPO 2026-ზე მოსვლას?",
-    ctaDescription: "გაიარეთ ოფიციალური რეგისტრაცია წინასწარ და შემოგვიერთდით 13–15 ნოემბერს ჰუალინგ პლაზაში.",
-    ctaUrl: "https://docs.google.com/forms/d/e/1FAIpQLScyko9O7nscbPd_n2wjgZB5_Edtko3pJS2ZmH7-A2EdsLWAeg/viewform",
-    ctaLabel: "გამოფენაზე რეგისტრაცია",
+    ctaTitle: "გაინტერესებთ გამოფენაზე წარმოდგენილი აპარატურა?",
+    ctaDescription: "გაეცანით მოდელებს და მოითხოვეთ შეთავაზება.",
+    ctaUrl: "/catalog",
+    ctaLabel: "კატალოგის ნახვა",
     content: `
       <section style="margin:2rem 0; border-radius:28px; overflow:hidden; background:linear-gradient(135deg,#061b35 0%,#0b3c70 58%,#0f766e 100%); color:white;">
         <img src="/images/expo_hero.jpeg" alt="Medical Line Georgia-ს სტენდი GDDA Dental Expo-ზე" style="width:100%; display:block; aspect-ratio:16/9; object-fit:cover;" loading="eager" />
@@ -64,17 +64,12 @@ export const blogArticles = [
         </video>
       </div>
 
-      <h2>როგორ გავიაროთ რეგისტრაცია</h2>
-      <p>რეგისტრაცია ხელმისაწვდომია ღონისძიების ოფიციალურ Google ფორმაში. დააჭირეთ ქვემოთ მოცემულ ღილაკს, შეავსეთ მოთხოვნილი ინფორმაცია და შეინახეთ რეგისტრაციის დასტური.</p>
-      <p style="margin:1.5rem 0;">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLScyko9O7nscbPd_n2wjgZB5_Edtko3pJS2ZmH7-A2EdsLWAeg/viewform" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#2563eb; color:white; padding:.95rem 1.35rem; border-radius:14px; font-weight:800; text-decoration:none;">GDDA EXPO 2026-ზე რეგისტრაცია ↗</a>
-      </p>
+      <p><strong>რეგისტრაცია დასრულებულია.</strong></p>
 
       <h2>ლოკაცია</h2>
       <p><strong>ჰუალინგ პლაზა</strong><br />ჯ. ლეჟავას ქ. 22, თბილისი</p>
       <p><a href="https://maps.app.goo.gl/MGomikMcZTHymYQn9" target="_blank" rel="noopener noreferrer">მისამართის გახსნა Google Maps-ში ↗</a></p>
 
-      <blockquote>ღონისძიების ოფიციალური ინფორმაცია და რეგისტრაციის ბმული აღებულია GDDA EXPO 2026-ის ოფიციალური გვერდიდან: https://gdda-expo-2026-git-main-sanitarier.vercel.app/ka/</blockquote>
     `,
   },
   {
@@ -2794,7 +2789,7 @@ export const blogArticles = [
     title: "Eighteeth Motor Turbo: რევოლუციური ელექტროძრავა სტომატოლოგიაში",
     excerpt: "ელექტროძრავა vs ტურბინა: რატომ ირჩევენ თანამედროვე ექიმები Motor Turbo-ს კბილის პრეპარირებისთვის და ორთოპედიული კონსტრუქციების მოხსნისთვის.",
     date: "9 აპრილი, 2026",
-    image: "/images/motorturbo.png",
+    image: "/images/MotorTurbo.png",
     category: "ტექნოლოგიები",
     tags: ["ელექტროძრავა", "ორთოპედია", "Eighteeth"],
     readTime: "5 წთ",

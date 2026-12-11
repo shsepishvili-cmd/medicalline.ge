@@ -49,7 +49,7 @@ export const products = [
     id: 33, 
     slug: "nanopix-e-1-3",
     name: "NanoPix-E 1.3 ვიზიოგრაფი", 
-    img: "/images/nanopix1.3.png", 
+    img: "/images/Nanopix1.3.png", 
     cat: "რადიოლოგია", 
     description: "ეკონომიური სერიის სენსორი.", 
     specs: ["მოსახერხებელი პროგრამა", "ზუსტი დიაგნოსტიკა"] 
@@ -211,7 +211,7 @@ export const products = [
     id: 47, 
     slug: "motorturbo-e-asp1",
     name: "Motorturbo & E-asp1 ელექტროძრავა", 
-    img: "/images/motorturbo.png", 
+    img: "/images/MotorTurbo.png", 
     cat: "ქირურგია", 
     description: "ქირურგიული მოტორი და ასპირაცია.", 
     specs: ["ძლიერი ასპირაცია", "ჩუმი მუშაობა"] 

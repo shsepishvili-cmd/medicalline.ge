@@ -207,7 +207,7 @@ export const products: Product[] = [
       specs: ["კომფორტული პაციენტისთვის", "მაღალი დინამიური დიაპაზონი", "ერგონომიული ფორმა"] 
     },
     { 
-      id: 33, name: "NanoPix-E 1.3", img: "/images/nanopix1.3.png", cat: "რადიოლოგია", 
+      id: 33, name: "NanoPix-E 1.3", img: "/images/Nanopix1.3.png", cat: "რადიოლოგია", 
       description: "ეკონომიური სერიის ციფრული სენსორი.", 
       specs: ["მოსახერხებელი პროგრამული უზრუნველყოფა", "გამძლე კორპუსი", "ზუსტი დიაგნოსტიკა"] 
     },
@@ -293,7 +293,7 @@ export const products: Product[] = [
       specs: ["80 N.cm Torque", "Brushless ძრავი", "Bluetooth პედალი (ოპციონალური)"] 
     },
     { 
-      id: 47, name: "Motorturbo & E-asp1", img: "/images/motorturbo.png", cat: "ქირურგია", 
+      id: 47, name: "Motorturbo & E-asp1", img: "/images/MotorTurbo.png", cat: "ქირურგია", 
       description: "ქირურგიული ელექტრო მოტორი და ასპირაციის სისტემა.", 
       specs: ["1:5 თავაკის მხარდაჭერა", "ძლიერი ასპირაცია", "ჩუმი მუშაობა"] 
     },
