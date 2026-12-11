@@ -13,6 +13,15 @@ function supabaseStorageHost() {
 
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      ['/blog/eighteeth-gsa-international-congress-2026', '/blog/gsa-congress-2026-medical-line'],
+      ['/blog/acuvision-x1-dental-microscope-review', '/blog/acuvision-x1-dental-microscope'],
+      ['/blog/hyperlight-a-portable-dental-xray-review', '/blog/eighteeth-hyperlight-a-portable-x-ray'],
+      ['/blog/helios-ai-crown-', '/blog/helios-ai-crown-chairside-cad'],
+      ['/catalog/nanopix-1', '/catalog/nanopix-1-2'],
+    ].map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
   serverExternalPackages: ['pdf-parse', 'sharp'],
   compiler: {
     styledComponents: true,

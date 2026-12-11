@@ -117,6 +117,7 @@ export default function BlogContent({ post, productUrl }: { post: any; productUr
             alt={post.title}
             fill
             className={post.imageFit === 'cover' ? 'object-cover p-0' : post.imageFit === 'contain-full' ? 'object-contain p-0' : 'object-contain p-6'}
+            sizes="(max-width: 896px) 100vw, 848px"
             priority
           />
         </div>
@@ -188,7 +189,7 @@ export default function BlogContent({ post, productUrl }: { post: any; productUr
                       alt={article.title}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      unoptimized
+                      sizes="(max-width: 767px) 100vw, (max-width: 896px) 33vw, 270px"
                     />
                   </div>
                   <div className="p-5">

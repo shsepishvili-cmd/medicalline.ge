@@ -126,21 +126,29 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const productUrl = `${siteConfig.url}/catalog/${product.slug}`;
   const englishSearchText = `${product.name} — ${englishCategory(product.cat)} in Georgia. Official supply, warranty and technical support by Medical Line Georgia.`;
 
-  const productSchema = {
+  const pageSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
+    '@type': 'ItemPage',
+    '@id': productUrl + '#page',
     name: product.name,
     description: product.description,
-    category: product.cat,
     image: productImages.map(absoluteImageUrl),
-    ...(productBrand ? { brand: { '@type': 'Brand', name: productBrand } } : {}),
-    ...(model ? { model } : {}),
-    sku: String(product.id),
     url: productUrl,
     inLanguage: ['ka-GE', 'en'],
+    publisher: { '@id': siteConfig.url + '/#organization' },
     keywords: [product.name, product.cat, englishCategory(product.cat), 'dental equipment Georgia'],
-    additionalProperty: specificationProperties(product.specs || []),
-    ...(product.commerce ? {
+    mainEntity: product.commerce ? {
+      '@type': 'Product',
+      '@id': productUrl + '#product',
+      name: product.name,
+      url: productUrl,
+      description: product.description,
+      category: product.cat,
+      image: productImages.map(absoluteImageUrl),
+      ...(productBrand ? { brand: { '@type': 'Brand', name: productBrand } } : {}),
+      ...(model ? { model } : {}),
+      sku: String(product.id),
+      additionalProperty: specificationProperties(product.specs || []),
       offers: {
         '@type': 'Offer',
         url: productUrl,
@@ -148,14 +156,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         price: product.commerce.priceGel.toFixed(2),
         seller: { '@id': `${siteConfig.url}/#organization` },
       },
-    } : {}),
+    } : { '@type': 'Thing', name: product.name, url: productUrl },
   };
 
   return (
     <main className="min-h-screen bg-white pt-24 pb-20 px-4 md:px-6">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema).replace(/</g, '\\u003c') }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema).replace(/</g, '\\u003c') }}
       />
       <ProductViewTracker productName={product.name} productCategory={product.cat} />
 

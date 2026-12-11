@@ -41,7 +41,7 @@ export default function BlogClient({ blogArticles, currentPage, totalPages }: Bl
 
       <section className="py-16 px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {blogArticles && blogArticles.map((post: any) => (
+          {blogArticles && blogArticles.map((post: any, index: number) => (
             <Link 
               href={`/blog/${post.slug}`} 
               key={post.slug}
@@ -53,7 +53,9 @@ export default function BlogClient({ blogArticles, currentPage, totalPages }: Bl
                   alt={post.title} 
                   fill 
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  unoptimized
+                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, (max-width: 1280px) 33vw, 405px"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={index === 0 ? 'high' : 'auto'}
                 />
               </div>
               <div className="p-6 flex flex-col flex-grow">

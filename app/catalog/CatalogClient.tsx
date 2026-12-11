@@ -228,7 +228,7 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
       {/* Product Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {filteredProducts.length > 0 ? (
-          filteredProducts.map((item) => (
+          filteredProducts.map((item, index) => (
             <div key={item.slug} className="group bg-white rounded-[2.5rem] p-6 border border-slate-100 hover:shadow-2xl transition-all flex flex-col items-center overflow-hidden relative">
 
               <Link href={`/catalog/${item.slug}`} onClick={() => trackEvent('product_card_click', { product_name: item.name, product_category: item.cat, cta_location: 'catalog_grid' })} className="cursor-pointer w-full flex flex-col items-center h-full">
@@ -237,7 +237,9 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
                     src={item.img}
                     alt={item.name}
                     fill
-                    sizes="(max-width: 768px) 100vw, 25vw"
+                    sizes="(max-width: 639px) calc(100vw - 96px), (max-width: 1023px) calc(50vw - 88px), (max-width: 1328px) calc(25vw - 84px), 246px"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={index === 0 ? 'high' : 'auto'}
                     className="object-contain group-hover:scale-110 transition-transform duration-700 p-4"
                   />
                 </div>
