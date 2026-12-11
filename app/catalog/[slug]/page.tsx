@@ -20,6 +20,19 @@ import {
 
 const allProducts = [...part1, ...part2];
 
+function searchLabel(product: (typeof allProducts)[number]) {
+  const slug = product.slug;
+  if (slug === 'finscan-f350') return 'სტომატოლოგიური 3D ტომოგრაფი CBCT';
+  if (slug.startsWith('helios-')) return 'ინტრაორალური სკანერი';
+  if (slug.startsWith('nanopix-')) return 'სტომატოლოგიური ვიზიოგრაფი (RVG სენსორი)';
+  if (slug.startsWith('hyperlight') || slug === 'le-ray-w') return 'სტომატოლოგიური რენტგენის აპარატი';
+  if (slug.startsWith('philden-')) return 'სტომატოლოგიური CAD/CAM ჩარხი';
+  if (slug.startsWith('hager-')) return 'სტომატოლოგიური სავარძელი';
+  if (slug.startsWith('acuvision-')) return 'სტომატოლოგიური მიკროსკოპი';
+  if (slug === 'e-sanit' || slug === 'mona-5l-pro') return 'სტომატოლოგიური ავტოკლავი';
+  return product.name;
+}
+
 async function getProduct(slug: string) {
   const decodedSlug = decodeURIComponent(slug);
   return allProducts.find((p) => p.slug === decodedSlug) || null;
@@ -47,8 +60,8 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     path: `/catalog/${product.slug}`,
-    title: `${product.name} | ${product.cat}`,
-    description: product.description,
+    title: searchLabel(product) === product.name ? product.name : `${searchLabel(product)} | ${product.name}`,
+    description: `${product.description} გაეცანით ტექნიკურ მახასიათებლებს და მოითხოვეთ ფასი ან კომერციული შეთავაზება Medical Line Georgia-სგან.`,
     image: product.img,
     keywords: [product.name, product.cat, ...(product.specs || []).slice(0, 3)],
   });
@@ -59,7 +72,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const product = await getProduct(slug);
   if (!product) notFound();
 
-  const productBrand = product.slug === 'le-ray-w' ? 'LifeDent' : 'Eighteeth';
+  const productBrand = product.slug === 'le-ray-w' ? 'LifeDent' : product.slug.startsWith('hager-') ? 'Hager' : product.slug.startsWith('philden-') ? 'Philden' : product.slug.startsWith('soga-') ? 'SOGA' : product.cat === 'სხვა პარტნიორი ბრენდები' || product.slug === 'mona-5l-pro' ? undefined : 'Eighteeth';
   const productImages = 'images' in product && Array.isArray(product.images)
     ? product.images
     : [product.img];
@@ -71,22 +84,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     description: product.description,
     category: product.cat,
     image: productImages.map(absoluteImageUrl),
-    brand: {
-      '@type': 'Brand',
-      name: productBrand,
-    },
+    ...(productBrand ? { brand: { '@type': 'Brand', name: productBrand } } : {}),
     sku: String(product.id),
     url: `${siteConfig.url}/catalog/${product.slug}`,
-    offers: {
-      '@type': 'Offer',
-      availability: 'https://schema.org/InStock',
-      priceCurrency: 'GEL',
-      seller: {
-        '@type': 'Organization',
-        name: siteConfig.name,
-      },
-      url: `${siteConfig.url}/catalog/${product.slug}`,
-    },
   };
 
   return (
@@ -109,7 +109,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
           <div className="flex flex-col pt-4">
             <div className="mb-8">
-              <span className="text-blue-600 font-black uppercase tracking-widest text-[10px] block mb-4">{productBrand.toUpperCase()} | {product.cat}</span>
+              <span className="text-blue-600 font-black uppercase tracking-widest text-[10px] block mb-4">{productBrand?.toUpperCase() || siteConfig.name} | {product.cat}</span>
               <h1 className="text-4xl md:text-6xl font-black text-[#1E293B] mb-4 uppercase italic tracking-tighter">{product.name}</h1>
               <p className="text-[#64748B] text-lg font-medium italic mb-10">"{product.description}"</p>
             </div>
@@ -138,6 +138,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </div>
             </div>
 
+            {product.specs?.length > 0 && (
+              <section className="mb-8" aria-labelledby="product-specifications">
+                <h2 id="product-specifications" className="text-xl font-bold text-slate-900 mb-3">ტექნიკური მახასიათებლები</h2>
+                <ul className="list-disc pl-5 space-y-2 text-slate-700">
+                  {product.specs.map((spec, index) => <li key={index}>{spec}</li>)}
+                </ul>
+              </section>
+            )}
+            <p className="mb-3 text-sm text-slate-700">ფასის, მარაგისა და კომპლექტაციის დასაზუსტებლად მოითხოვეთ კომერციული შეთავაზება.</p>
             <OfferAdminButton slug={product.slug} />
 
             <TrackedAnchor
