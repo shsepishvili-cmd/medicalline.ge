@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { equipmentCategories } from '../lib/equipment-categories';
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import CatalogClient from './CatalogClient';
@@ -21,7 +23,7 @@ export async function generateMetadata({
 
   if (product) {
     return buildPageMetadata({
-      path: `/catalog?product=${product.slug}`,
+      path: `/catalog/${product.slug}`,
       title: `${product.name} | Catalog`,
       description: product.description,
       image: product.img,
@@ -31,7 +33,7 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     path: '/catalog',
-    title: 'Catalog | Medical Line',
+    title: 'სტომატოლოგიური აპარატურის კატალოგი | Medical Line',
     description:
       'იხილეთ Medical Line Georgia-ს კატალოგი: ინტრაორალური სკანერები, ენდომოტორები, CBCT სისტემები, მიკროსკოპები და სხვა სტომატოლოგიური აპარატურა.',
     keywords: ['dental catalog georgia', 'სტომატოლოგიური კატალოგი', 'dental equipment'],
@@ -50,7 +52,7 @@ export default async function CatalogPage() {
       'სტომატოლოგიური აპარატურის კატალოგი ინტრაორალური სკანერებით, CBCT-ებით, ენდომოტორებით და სხვა მოწყობილობებით.',
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: allProducts.slice(0, 20).map((product, index) => ({
+      itemListElement: allProducts.map((product, index) => ({
         '@type': 'ListItem',
         position: index + 1,
         url: absoluteUrl(`/catalog/${product.slug}`),
@@ -69,6 +71,9 @@ export default async function CatalogPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
       />
+      <nav aria-label="აპარატურის კატეგორიები" className="max-w-7xl mx-auto mb-6 flex flex-wrap gap-2">
+        {equipmentCategories.map(c => <Link key={c.slug} href={'/' + c.slug} className="rounded-lg border bg-white px-3 py-2 text-sm text-blue-700">{c.title}</Link>)}
+      </nav>
       <Suspense fallback={<div className="h-screen flex items-center justify-center font-bold text-slate-400">იტვირთება...</div>}>
         <CatalogClient initialProducts={allProducts} />
       </Suspense>
