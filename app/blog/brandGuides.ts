@@ -5,6 +5,7 @@ export const brandGuides = [
     "title": "როგორ შევამოწმოთ ინტრაორალური სკანერი დემონსტრაციისას?",
     "excerpt": "Helios 680-ისა და Helios 700-ის გამოცდისას თავად გაიარეთ გზა სკანირებიდან ლაბორატორიის პასუხამდე. ნახეთ, რა უნდა შეამოწმოთ თითოეულ ეტაპზე.",
     "image": "/images/helios680.png",
+    "ogImage": "/images/helios680.png",
     "category": "გზამკვლევი",
     "tags": [
       "Helios 680",
@@ -26,6 +27,7 @@ export const brandGuides = [
     "title": "FinScan F350-ის შეძენა — როგორ დავგეგმოთ ტომოგრაფის მონტაჟი?",
     "excerpt": "რა უნდა ჩანდეს ოთახის ნახაზზე, როგორ დავაზუსტოთ FinScan F350-ის კომპლექტაცია და რა შევათანხმოთ მონტაჟის გუნდთან რემონტამდე?",
     "image": "/images/finscan.png",
+    "ogImage": "/images/finscan.png",
     "category": "გზამკვლევი",
     "tags": [
       "Eighteeth",
@@ -47,6 +49,7 @@ export const brandGuides = [
     "title": "რა განსაზღვრავს სტომატოლოგიური მიკროსკოპის ფასს?",
     "excerpt": "Eighteeth AcuVision X-ისა და X1-ის შეთავაზების განხილვისას დააზუსტეთ სამაგრის, კამერის, მონიტორისა და მონტაჟის პირობები.",
     "image": "/images/acuvisionx.jpg",
+    "ogImage": "/images/acuvisionx.jpg",
     "category": "გზამკვლევი",
     "tags": [
       "Eighteeth",
@@ -68,6 +71,7 @@ export const brandGuides = [
     "title": "ახალი სტომატოლოგიური კაბინეტის აღჭურვა Hager-ის სავარძლით",
     "excerpt": "როგორ შეადგინოთ პირველი კაბინეტის აღჭურვილობის სია Hager G2-ის ან G4-ის შეკვეთამდე და რა დააზუსტოთ ასისტენტთან ერთად?",
     "image": "/images/hager-g4.jpg",
+    "ogImage": "/images/hager-g4.jpg",
     "category": "გზამკვლევი",
     "tags": [
       "Hager G2",
@@ -89,6 +93,7 @@ export const brandGuides = [
     "title": "როგორ გადავიდეთ ციფრულ სტომატოლოგიაზე ეტაპობრივად?",
     "excerpt": "Helios-ით სკანირებიდან Sidelab P1-ით მოდელების ბეჭდვამდე — როდის ღირს სამუშაოს ნაწილის კლინიკაში გადმოტანა?",
     "image": "/images/sidelab-p1.webp",
+    "ogImage": "/images/sidelab-p1.webp",
     "category": "გზამკვლევი",
     "tags": [
       "Eighteeth",
