@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Script from 'next/script';
 import { ArrowLeft, Clock, Calendar, Share2, Facebook, X, MessageSquare, Phone, Eye } from 'lucide-react';
-import { blogArticles } from '../blogData';
+import { blogArticles } from '../articleIndex';
 
 export default function BlogContent({ post, productUrl }: { post: any; productUrl?: string }) {
   const [showShareTooltip, setShowShareTooltip] = useState(false);
@@ -50,8 +50,14 @@ export default function BlogContent({ post, productUrl }: { post: any; productUr
   const pageUrl = typeof window !== 'undefined'
     ? window.location.href
     : `https://medicalline.ge/blog/${post.slug}`;
+  const terms = (article: { tags?: string[]; category?: string }) =>
+    new Set([...(article.tags || []), article.category || ''].map(t => t.toLowerCase()).filter(Boolean));
+  const current = terms(post);
+  const relevance = (article: typeof blogArticles[number]) =>
+    [...terms(article)].filter(term => current.has(term)).length;
   const relatedArticles = blogArticles
     .filter((article: any) => article.slug !== post.slug)
+    .sort((a, b) => relevance(b) - relevance(a))
     .slice(0, 3);
 
   return (

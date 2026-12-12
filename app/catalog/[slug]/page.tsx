@@ -131,6 +131,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const pageSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemPage',
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'კატალოგი', item: siteConfig.url + '/catalog' },
+        ...(category ? [{ '@type': 'ListItem', position: 2, name: category.title, item: siteConfig.url + categoryPath(category.slug) }] : []),
+        { '@type': 'ListItem', position: category ? 3 : 2, name: product.name, item: productUrl },
+      ],
+    },
     '@id': productUrl + '#page',
     name: product.name,
     description: product.description,

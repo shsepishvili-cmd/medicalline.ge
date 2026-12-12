@@ -1,3 +1,4 @@
+import { brandGuides } from '@/app/blog/brandGuides';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function CategoryPage({ params }: Props) {
   const { c, products } = await getCategory(params);
   const url = absoluteUrl(categoryPath(c.slug));
+  const guide = brandGuides.find(item => item.ctaUrl === categoryPath(c.slug));
   const schema = {
     '@context': 'https://schema.org', '@type': 'CollectionPage',
     name: c.title, url, description: c.intro, inLanguage: 'ka-GE',
@@ -73,6 +75,7 @@ export default async function CategoryPage({ params }: Props) {
           <div className="flex flex-wrap items-center gap-5">
             <Link href="/contact" className="bg-white text-blue-950 font-bold px-5 py-3 rounded-xl">კონსულტაცია</Link>
             <Link href={'/blog/' + c.article} className="underline underline-offset-4">{c.reading}</Link>
+            {guide && <Link href={'/blog/' + guide.slug} className="underline underline-offset-4">{guide.title}</Link>}
           </div>
         </section>
         <h2 className="mt-10 mb-3 text-2xl font-bold">ხშირად დასმული კითხვები</h2>

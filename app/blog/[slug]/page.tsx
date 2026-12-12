@@ -68,18 +68,26 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const product = articleProducts.get(slug);
   const productUrl = product && !(await loadCatalogCorrections()).get(product)?.hidden
     ? `/catalog/${product}` : undefined;
+  const url = siteConfig.url + '/blog/' + slug;
   const articleSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
+    '@id': url + '#article',
+    url,
+    inLanguage: 'ka-GE',
+    ...('publishedOn' in post ? { datePublished: post.publishedOn } : {}),
+    isPartOf: { '@type': 'Blog', '@id': siteConfig.url + '/blog#blog' },
     headline: post.title,
     description: post.excerpt,
     image: [absoluteImageUrl(post.ogImage || post.image)],
     author: {
       '@type': 'Organization',
+      '@id': siteConfig.url + '/#organization',
       name: siteConfig.name,
     },
     publisher: {
       '@type': 'Organization',
+      '@id': siteConfig.url + '/#organization',
       name: siteConfig.name,
       logo: {
         '@type': 'ImageObject',
@@ -95,7 +103,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([articleSchema, {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'ბლოგი', item: siteConfig.url + '/blog' },
+            { '@type': 'ListItem', position: 2, name: post.title, item: url },
+          ],
+        }]).replace(/</g, '\\u003c') }}
       />
       <BlogContent post={post} productUrl={productUrl} />
     </>

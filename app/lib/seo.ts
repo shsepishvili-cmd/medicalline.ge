@@ -99,7 +99,7 @@ export function organizationSchema() {
     legalName: 'შპს მედიქალ ლაინ ჯორჯია',
     description: siteConfig.description,
     knowsAbout: ['სტომატოლოგიური აპარატურის მონტაჟი და ტექნიკური მომსახურება', 'დენტალური ტომოგრაფია (CBCT)', 'ინტრაორალური სკანირება', 'დენტალური CAD/CAM სისტემები', 'სტომატოლოგიური მიკროსკოპები'],
-    alternateName: siteConfig.shortName,
+    alternateName: [siteConfig.shortName, 'მედიქალ ლაინ', 'მედიქალ ლაინ ჯორჯია'],
     url: siteConfig.url,
     logo: absoluteImageUrl('/images/ml-logo.png'),
     image: absoluteImageUrl('/images/cover.png'),
@@ -148,7 +148,6 @@ export function localBusinessSchema() {
     logo: absoluteImageUrl('/images/ml-logo.png'),
     telephone: siteConfig.phone,
     email: siteConfig.email,
-    priceRange: '₾₾₾',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'დავით ჯაბიძის #8',
