@@ -1,4 +1,7 @@
-import { blogArticles } from './blogData';
+import { blogArticles as existing } from './blogData';
+import { brandGuides } from './brandGuides';
+
+export const blogArticles = [...brandGuides, ...existing];
 
 const featuredArticles = [
   {
@@ -70,8 +73,9 @@ const featuredSlugs = new Set(
   [...featuredArticles, ...pinnedBlogArticles].map((article) => article.slug),
 );
 export const allArticles = [
+  ...brandGuides,
   ...featuredArticles,
   ...pinnedBlogArticles,
-  ...blogArticles.filter((article) => !featuredSlugs.has(article.slug)),
+  ...existing.filter((article) => !featuredSlugs.has(article.slug)),
 ];
 export const totalPages = Math.ceil(allArticles.length / ARTICLES_PER_PAGE);

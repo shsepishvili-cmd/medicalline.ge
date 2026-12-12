@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { blogArticles } from '../blogData';
+import { blogArticles } from '../articleIndex';
 import BlogContent from './BlogContent';
 import { loadCatalogCorrections } from '@/app/lib/catalog-corrections';
 
